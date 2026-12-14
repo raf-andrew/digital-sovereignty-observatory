@@ -2,9 +2,9 @@ name: Verify Coverage-Frame Contract & Snapshot Integrity
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, v0.8.0-staging ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, v0.8.0-staging ]
 
 jobs:
   verify:

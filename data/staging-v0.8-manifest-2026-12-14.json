@@ -1,0 +1,60 @@
+{
+  "observatory_version": "0.8.0-staging",
+  "branch_scope": "STAGING_BRANCH_NOT_CONSULTATION_SNAPSHOT",
+  "generated_on": "2026-12-14",
+  "generated_at_utc": "2026-12-14T12:17:30Z",
+  "record_status": "DRAFT_PROTOTYPE_NOT_BASELINE",
+  "global_baseline_status": "NOT_ESTABLISHED",
+  "global_guarantee_flag": false,
+  "thresholds_status": "NOT_PROPOSED",
+  "frozen_v06_consultation_snapshot_untouched": true,
+  "economy_count": 217,
+  "new_departments_added": [
+    "D022",
+    "D090"
+  ],
+  "staging_combined_live_departments": 44,
+  "unctad_non_wb_entries": [
+    "336:Holy See"
+  ],
+  "top500_non_wb_entries": {
+    "Taiwan": 11
+  },
+  "pipeline_script": "src/ingest_staging_v08_wave2a.py",
+  "outputs": {
+    "coverage_cells_jsonl": {
+      "file": "data/staging-v0.8-wave2a-cells-2026-12-14.jsonl",
+      "sha256": "fa239bd6724b1f4c845bb828c408c76d2dd3dae022c8adfc44508eaf561e37f5",
+      "cell_count": 868,
+      "status_counts": {
+        "NOT_COLLECTED": 64,
+        "OBSERVED_LIMITED": 627,
+        "OBSERVED_COMPARABLE": 177
+      }
+    },
+    "scorecards_md": {
+      "file": "scorecards/staging-v0.8-wave2a-summary-2026-12-14.md",
+      "sha256": "a5fedc1c6f55f9d9db28bb342e7222240ef965466e6a1e2a2e1fe23fbec2b143"
+    }
+  },
+  "raw_api_snapshots": [
+    {
+      "tag": "unctad_2026_cyberlaw_csv",
+      "url": "https://storage.unctad.org/2026-cyberlaw_tracker/assets/data/data.csv",
+      "http_status": 200,
+      "bytes": 19695,
+      "sha256": "13cfc791f6b7cc31e03e632c6d502c20130a372912b68793639b5162c74137f3",
+      "file": "data/raw_api_snapshots_v08_staging/unctad_2026_cyberlaw_data.csv",
+      "error": null
+    },
+    {
+      "tag": "top500_202611_all_xml",
+      "url": "https://www.top500.org/lists/top500/2026/11/download/TOP500_202611_all.xml",
+      "http_status": 200,
+      "bytes": 610074,
+      "sha256": "30b372598f19f06156f89405928b1297e65470be12c9710424e88180670a4fe9",
+      "file": "data/raw_api_snapshots_v08_staging/top500_202611_all.xml",
+      "error": null
+    }
+  ]
+}

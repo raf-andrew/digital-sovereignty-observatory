@@ -32,8 +32,8 @@ from pathlib import Path
 ADAPTER_REGISTRY = {
     "d055_cloudflare_pqc": {
         "department_id": "D055",
-        "department": "Post-Quantum Cryptography Readiness",
-        "track": "Infrastructure",
+        "department": "Cryptography and post-quantum transition",
+        "track": "Bridge",
         "ohchr_tier": "PROCESS",
         "indicator_id": "IND-D055-P01-CF-RADAR-PQC-TLS-PCT",
         "unit": "percent_tls_connections",
@@ -44,8 +44,8 @@ ADAPTER_REGISTRY = {
     },
     "d004_eu_dsa_bulk": {
         "department_id": "D004",
-        "department": "Content Moderation & Platform Accountability",
-        "track": "Bridge",
+        "department": "Platform due process and moderation transparency",
+        "track": "Individual",
         "ohchr_tier": "PROCESS",
         "indicator_id": "IND-D004-P01-EU-DSA-STATEMENTS-COUNT",
         "unit": "statements_of_reasons_count",
@@ -56,8 +56,8 @@ ADAPTER_REGISTRY = {
     },
     "d022_unctad_cyberlaw": {
         "department_id": "D022",
-        "department": "Data Protection & Privacy Legal Frameworks",
-        "track": "Individual",
+        "department": "Cross-border data flows and safeguards",
+        "track": "Bridge",
         "ohchr_tier": "STRUCTURAL",
         "indicator_id": "IND-D022-S01-UNCTAD-CYBERLAW-PILLARS",
         "unit": "enacted_pillars_0_to_4",
@@ -68,8 +68,8 @@ ADAPTER_REGISTRY = {
     },
     "d090_public_hpc": {
         "department_id": "D090",
-        "department": "Sovereign AI Compute & Public HPC Access",
-        "track": "Infrastructure",
+        "department": "Research compute and public-interest capacity",
+        "track": "Bridge",
         "ohchr_tier": "STRUCTURAL",
         "indicator_id": "IND-D090-S01-PUBLIC-HPC-SYSTEMS-COUNT",
         "unit": "listed_public_hpc_systems",
