@@ -41,6 +41,9 @@ ADAPTER_REGISTRY = {
         "source_url": "https://api.cloudflare.com/client/v4/radar/http/summary/post_quantum",
         "requires_env_for_live": "CLOUDFLARE_RADAR_TOKEN",
         "supports_offline_input": True,
+        "service_function": "post_quantum_transport_layer_cryptography",
+        "materiality_rationale": "Post-quantum TLS adoption protects long-lived public and personal communications against harvest-now-decrypt-later attacks.",
+        "affected_population_link": "Internet users and public institutions relying on encrypted HTTPS/TLS communications.",
     },
     "d004_eu_dsa_bulk": {
         "department_id": "D004",
@@ -65,6 +68,9 @@ ADAPTER_REGISTRY = {
         "source_url": "https://unctad.org/page/cyberlaw-tracker-country-detail",
         "requires_env_for_live": None,
         "supports_offline_input": True,
+        "service_function": "cross_border_data_protection_safeguards",
+        "materiality_rationale": "Statutory privacy and cyberlaw frameworks establish baseline legal preconditions for cross-border transfer safeguards.",
+        "affected_population_link": "Residents whose personal data crosses national borders through public and commercial digital services.",
     },
     "d090_public_hpc": {
         "department_id": "D090",
@@ -77,6 +83,9 @@ ADAPTER_REGISTRY = {
         "source_url": "https://www.top500.org/lists/top500/",
         "requires_env_for_live": None,
         "supports_offline_input": True,
+        "service_function": "public_interest_research_supercomputing_capacity",
+        "materiality_rationale": "Public-sector and academic HPC capacity determines sovereign ability to train and audit AI/scientific models without commercial lock-in.",
+        "affected_population_link": "Public researchers, universities, public agencies, and independent AI evaluators.",
     },
 }
 
@@ -122,9 +131,9 @@ def build_base_cell(meta: dict, iso3: str, m49: str, geo_name: str, obs_period: 
         })
     elif meta["track"] == "Bridge":
         cell.update({
-            "service_function": "online_platform_content_moderation_accountability",
-            "materiality_rationale": "Statutory statement-of-reasons disclosures affecting user speech and redress.",
-            "affected_population_link": "Residents and users subject to automated or human platform moderation decisions.",
+            "service_function": meta.get("service_function", "digital_sovereignty_bridge_service"),
+            "materiality_rationale": meta.get("materiality_rationale", "Material bridge governance dependency affecting population digital rights."),
+            "affected_population_link": meta.get("affected_population_link", "Residents and institutions relying on covered digital services."),
         })
     return cell
 

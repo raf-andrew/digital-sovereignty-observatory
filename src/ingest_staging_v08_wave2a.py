@@ -41,8 +41,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 SNAP_DIR = DATA_DIR / "raw_api_snapshots_v08_staging"
 SCORECARDS_DIR = REPO_ROOT / "scorecards"
-SNAP_DIR.mkdir(parents=True, exist_ok=True)
-SCORECARDS_DIR.mkdir(parents=True, exist_ok=True)
 
 UNCTAD_URL = "https://storage.unctad.org/2026-cyberlaw_tracker/assets/data/data.csv"
 TOP500_URL = "https://www.top500.org/lists/top500/2026/11/download/TOP500_202611_all.xml"
@@ -123,6 +121,7 @@ def fetch_or_load(tag: str, url: str, filename: str, use_cache: bool) -> tuple[b
         with urllib.request.urlopen(req, timeout=30) as resp:
             http_status = resp.status
             raw = resp.read()
+        SNAP_DIR.mkdir(parents=True, exist_ok=True)
         fpath.write_bytes(raw)
     meta = {
         "tag": tag,
@@ -210,7 +209,14 @@ def make_bridge_cell(
 def main() -> int:
     ap = argparse.ArgumentParser(description="Ingest Stage 4 Wave 2A live institutional feeds (D022 & D090) into v0.8.0-staging.")
     ap.add_argument("--use-cache", action="store_true", help="Read archived raw snapshots offline without making network calls.")
+    ap.add_argument("--out-dir", type=Path, default=None, help="Optional output root directory (defaults to repo root) for read-only / isolated reproducibility verification.")
     args = ap.parse_args()
+
+    out_root = args.out_dir.resolve() if args.out_dir else REPO_ROOT
+    out_data_dir = out_root / "data"
+    out_scorecards_dir = out_root / "scorecards"
+    out_data_dir.mkdir(parents=True, exist_ok=True)
+    out_scorecards_dir.mkdir(parents=True, exist_ok=True)
 
     source_date = "2026-12-14"
     eco_map, m49_to_iso = load_217_economies()
@@ -400,7 +406,7 @@ def main() -> int:
             affected_population_link="Public researchers, universities, and independent public-interest AI evaluators.",
         ))
 
-    cells_path = DATA_DIR / "staging-v0.8-wave2a-cells-2026-12-14.jsonl"
+    cells_path = out_data_dir / "staging-v0.8-wave2a-cells-2026-12-14.jsonl"
     cells_text = "\n".join(json.dumps(c, ensure_ascii=False) for c in cells) + "\n"
     cells_path.write_text(cells_text, encoding="utf-8", newline="\n")
 
@@ -412,7 +418,7 @@ def main() -> int:
     total_pub_sys = sum(c["value"] for c in cells if c["indicator_id"] == "IND-D090-S01-TOP500-PUBLIC-RESEARCH-SYSTEMS" and c["value"] is not None)
     total_pub_pflops = round(sum(c["value"] for c in cells if c["indicator_id"] == "IND-D090-S02-TOP500-PUBLIC-RMAX-PFLOPS" and c["value"] is not None), 2)
 
-    scorecard_path = SCORECARDS_DIR / "staging-v0.8-wave2a-summary-2026-12-14.md"
+    scorecard_path = out_scorecards_dir / "staging-v0.8-wave2a-summary-2026-12-14.md"
     sc_md = "\n".join([
         "# Stage 4 Wave 2A Staging Summary (`v0.8.0-staging` — `D022` & `D090`)",
         "",
@@ -462,7 +468,7 @@ def main() -> int:
         },
         "raw_api_snapshots": [unctad_meta, top500_meta],
     }
-    man_path = DATA_DIR / "staging-v0.8-manifest-2026-12-14.json"
+    man_path = out_data_dir / "staging-v0.8-manifest-2026-12-14.json"
     man_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     print(f"Built v0.8.0-staging Wave 2A: {len(cells)} cells (D022 & D090 across {len(iso_sorted)} economies)")

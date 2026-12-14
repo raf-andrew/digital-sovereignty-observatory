@@ -46,15 +46,21 @@ class TestV08StagingWave2(unittest.TestCase):
             if not c["status"].startswith("OBSERVED"):
                 self.assertIsNone(c["value"], f"Non-observed cell must keep value=None: {c['cell_id']}")
 
-        # Prove deterministic offline --use-cache rebuild preserves exact JSONL SHA-256
-        before_hash = hashlib.sha256(cells_path.read_bytes()).hexdigest()
-        proc = subprocess.run(
-            [sys.executable, str(REPO_ROOT / "src" / "ingest_staging_v08_wave2a.py"), "--use-cache"],
-            capture_output=True, text=True, check=False,
-        )
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        after_hash = hashlib.sha256(cells_path.read_bytes()).hexdigest()
-        self.assertEqual(before_hash, after_hash)
+        # Prove deterministic offline --use-cache rebuild into an isolated temp dir (read-only safe!)
+        expected_cells_hash = hashlib.sha256(cells_path.read_bytes()).hexdigest()
+        scorecard_path = REPO_ROOT / man["outputs"]["scorecards_md"]["file"]
+        expected_sc_hash = hashlib.sha256(scorecard_path.read_bytes()).hexdigest()
+        with tempfile.TemporaryDirectory(prefix="dso_v08_repro_") as tmp:
+            tmp_root = Path(tmp)
+            proc = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "src" / "ingest_staging_v08_wave2a.py"), "--use-cache", "--out-dir", str(tmp_root)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            rebuilt_cells = tmp_root / man["outputs"]["coverage_cells_jsonl"]["file"]
+            rebuilt_sc = tmp_root / man["outputs"]["scorecards_md"]["file"]
+            self.assertEqual(hashlib.sha256(rebuilt_cells.read_bytes()).hexdigest(), expected_cells_hash)
+            self.assertEqual(hashlib.sha256(rebuilt_sc.read_bytes()).hexdigest(), expected_sc_hash)
 
     def test_frozen_v06_consultation_snapshot_remains_100pct_untouched(self):
         proc = subprocess.run(
