@@ -168,6 +168,51 @@ class TestV08StagingWave2(unittest.TestCase):
             self.assertNotEqual(r_same.returncode, 0)
             self.assertTrue(any("distinct independent coders" in e for e in json.loads(r_same.stdout)["errors"]))
 
+    def test_tier3_5_coalitions_charter_and_schema_safeguards(self):
+        charter = (REPO_ROOT / "stage4" / "tier3-5-partner-coalitions-charter-and-safeguards-v0.1.0.md").read_text(encoding="utf-8")
+        for tok in [
+            "Coalition 1", "Coalition 2", "Coalition 3", "Coalition 4", "Coalition 5",
+            "Free, Prior, and Informed Consent (FPIC)",
+            "zero_live_exploit_details_exposed: true",
+            "SUPPRESSED_FOR_PRIVACY",
+            "NOT_ESTABLISHED",
+            "NOT_PROPOSED",
+            "D007", "D010", "D038", "D076", "D099", "D100",
+        ]:
+            self.assertIn(tok, charter, f"Missing required Tier 3 coalition charter clause: {tok}")
+
+        s = json.loads((REPO_ROOT / "schema" / "tier3-coalition-submission.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(s["$schema"], "https://json-schema.org/draft/2020-12/schema")
+        self.assertEqual(len(s["properties"]["department_id"]["enum"]), 42)
+        self.assertIs(s["properties"]["pii_stored"]["const"], False)
+        self.assertIs(s["properties"]["zero_live_exploit_details_exposed"]["const"], True)
+        self.assertIs(s["properties"]["global_guarantee_flag"]["const"], False)
+        self.assertGreaterEqual(s["properties"]["small_cell_privacy_threshold"]["minimum"], 10)
+        self.assertGreaterEqual(s["properties"]["custodian_right_of_reply_window_days"]["minimum"], 30)
+
+    def test_stage4_completeness_auditor_exact_100_of_100_partition(self):
+        proc = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "src" / "stage4_completeness_auditor.py"), "--json"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        res = json.loads(proc.stdout)
+        self.assertTrue(res["passed"])
+        self.assertEqual(res["status"], "PASS_100_OF_100_EXACT_PARTITION")
+        self.assertEqual(res["matrix_departments_total"], 100)
+        self.assertEqual(res["covered_departments_total"], 100)
+        self.assertEqual(res["live_departments_v06_consultation"], 42)
+        self.assertEqual(res["live_departments_v08_staging_combined"], 44)
+        self.assertEqual(res["missing_departments"], [])
+        self.assertEqual(res["extra_departments"], [])
+        self.assertEqual(res["overlaps"], [])
+        self.assertEqual(res["missing_artifacts"], [])
+        self.assertEqual(res["tier3_schema_enum_mismatch"], [])
+
+    def test_ci_workflow_runs_100_dept_completeness_auditor_on_staging(self):
+        wf = (REPO_ROOT / ".github" / "workflows" / "verify-contract.yml").read_text(encoding="utf-8")
+        self.assertIn("python src/stage4_completeness_auditor.py", wf)
+
 
 if __name__ == "__main__":
     unittest.main()
