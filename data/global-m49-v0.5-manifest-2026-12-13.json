@@ -1,0 +1,335 @@
+{
+  "observatory_version": "0.5.0",
+  "generated_on": "2026-12-13",
+  "generated_at_utc": "2026-12-14T00:05:00Z",
+  "record_status": "DRAFT_PROTOTYPE_NOT_BASELINE",
+  "global_baseline_status": "NOT_ESTABLISHED",
+  "global_guarantee_flag": false,
+  "thresholds_status": "NOT_PROPOSED",
+  "economy_count": 217,
+  "new_departments_added": [
+    "D020",
+    "D031",
+    "D035",
+    "D050",
+    "D056",
+    "D061",
+    "D069",
+    "D070",
+    "D075",
+    "D087",
+    "D093"
+  ],
+  "tier1_departments_completed": "26/26 (100%)",
+  "combined_live_departments_v03_to_v05": 31,
+  "combined_live_department_ids": [
+    "D001",
+    "D011",
+    "D012",
+    "D013",
+    "D014",
+    "D020",
+    "D031",
+    "D032",
+    "D034",
+    "D035",
+    "D037",
+    "D044",
+    "D047",
+    "D050",
+    "D052",
+    "D054",
+    "D056",
+    "D061",
+    "D063",
+    "D064",
+    "D065",
+    "D066",
+    "D069",
+    "D070",
+    "D074",
+    "D075",
+    "D087",
+    "D093",
+    "D094",
+    "D095",
+    "D098"
+  ],
+  "combined_global_cells_v03_to_v05": 7410,
+  "pipeline_script": {
+    "file": "src/ingest_observatory_v05_complete_tier1.py",
+    "sha256": "7774980690f4d79f07990966113dfe977c5f1bb6e3391dd1de18ef67836f60e1"
+  },
+  "outputs": {
+    "coverage_cells_jsonl": {
+      "file": "data/global-m49-v0.5-complete-tier1-cells-2026-12-13.jsonl",
+      "sha256": "75da30ec45d2bbe1db202f5173f313e56fcf5742a80ea1b45ba4a441326fde5e",
+      "cell_count": 2179,
+      "status_counts": {
+        "OBSERVED_COMPARABLE": 125,
+        "OBSERVED_LIMITED": 1736,
+        "NOT_COMPARABLE": 3,
+        "NOT_COLLECTED": 315
+      }
+    },
+    "scorecards_md": {
+      "file": "scorecards/global-m49-v0.5-complete-tier1-summary-and-missingness-map-2026-12-13.md",
+      "sha256": "3c299cf184c0a3032d0d7a8125a96b5791e15095190f248230d1f5a9b34f82de"
+    }
+  },
+  "raw_api_snapshots": [
+    {
+      "tag": "wb_all_d020_elec_rural",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 638873,
+      "sha256": "87b3cd690e956ee164406e80d46da9ed3b8a61b2d06d1e88025fbd8a5be15f95",
+      "file": "data/raw_api_snapshots_v05/wb_all_d020_elec_rural.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d020_rural_pop",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.RUR.TOTL.ZS?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 624607,
+      "sha256": "8ac5d618a2b8667dc3777804c2fb8ba62634ea01869ef9e71a1d51532ea38453",
+      "file": "data/raw_api_snapshots_v05/wb_all_d020_rural_pop.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d031_sec_servers",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.SECR.P6?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 642044,
+      "sha256": "e993023cc2e2234369d496fc0232446e0d60acc7cab9a939df966943cacca7f8",
+      "file": "data/raw_api_snapshots_v05/wb_all_d031_sec_servers.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d035_ict_srv_exp",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/BX.GSR.CCIS.ZS?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 639574,
+      "sha256": "c627130315ab3e1daf332b98d8ee50391e091f56df4d15092e8cf6243574a7d7",
+      "file": "data/raw_api_snapshots_v05/wb_all_d035_ict_srv_exp.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d061_ict_goods_imp",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/TM.VAL.ICTG.ZS.UN?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 610830,
+      "sha256": "c4a32ef16260d3ceac532a8938ea7c8092d9b52ad5855bc775e7f291ccaceb0b",
+      "file": "data/raw_api_snapshots_v05/wb_all_d061_ict_goods_imp.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d061_ict_goods_exp",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.ICTG.ZS.UN?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 618693,
+      "sha256": "0b7668f9dc5352dfac47f5940210eb2a7b6477acd906ccf70482d2f822876f6d",
+      "file": "data/raw_api_snapshots_v05/wb_all_d061_ict_goods_exp.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d069_hitech_exp",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.TECH.MF.ZS?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 656527,
+      "sha256": "0d4c09d0222c0d04827909949aa225e0fa234a55a0a1d8a546d23bf804fd021e",
+      "file": "data/raw_api_snapshots_v05/wb_all_d069_hitech_exp.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d070_rd_researchers",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.SCIE.RD.P6?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 606368,
+      "sha256": "e0b32fa6f527cbecaced58b5f07be1f80cffe92c8a023d8d4a06059a969ded15",
+      "file": "data/raw_api_snapshots_v05/wb_all_d070_rd_researchers.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d070_rd_gdp",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 627077,
+      "sha256": "25ac6937e5a42691b22bfd1c21e26fa71c7291c5469168aea4366e74f62682ca",
+      "file": "data/raw_api_snapshots_v05/wb_all_d070_rd_gdp.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d075_new_bus_dens",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IC.BUS.NDNS.ZS?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 693917,
+      "sha256": "f3b1553dee5cf84f7e4f335d529dce98464aa62e883b6ca0d546926fa3d49cb3",
+      "file": "data/raw_api_snapshots_v05/wb_all_d075_new_bus_dens.json",
+      "error": null
+    },
+    {
+      "tag": "wb_all_d093_net_oda",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/DT.ODA.ALLD.CD?format=json&mrv=10&per_page=3500",
+      "http_status": 200,
+      "bytes": 708469,
+      "sha256": "79bba0bae1b352b2ae62a57c2e92d908345e6fa0ea898f2360da9cd41c2bb1e4",
+      "file": "data/raw_api_snapshots_v05/wb_all_d093_net_oda.json",
+      "error": null
+    },
+    {
+      "tag": "sdg_1761_fixed_bb",
+      "url": "https://unstats.un.org/sdgapi/v1/sdg/Indicator/Data?indicator=17.6.1&timePeriodStart=2022&pageSize=3000",
+      "http_status": 200,
+      "bytes": 835271,
+      "sha256": "bf8956aac40d9cf9b0467ef31924312cce98de7f0823cd77908d3b1cea595677",
+      "file": "data/raw_api_snapshots_v05/sdg_1761_fixed_bb.json",
+      "error": null
+    },
+    {
+      "tag": "sdg_1791_tech_assist",
+      "url": "https://unstats.un.org/sdgapi/v1/sdg/Indicator/Data?indicator=17.9.1&timePeriodStart=2020&pageSize=2000",
+      "http_status": 200,
+      "bytes": 129958,
+      "sha256": "03ab44206f222d7a5b051939ce22e12c803955d077bb21102a6c664005a9121a",
+      "file": "data/raw_api_snapshots_v05/sdg_1791_tech_assist.json",
+      "error": null
+    },
+    {
+      "tag": "telegeography_cables_all",
+      "url": "https://www.submarinecablemap.com/api/v3/cable/all.json",
+      "http_status": 200,
+      "bytes": 41261,
+      "sha256": "6fa34af8f5c5d19f84af3c2907f0e9d8b61c2a9e8cdd0ff576c61587544b0676",
+      "file": "data/raw_api_snapshots_v05/telegeography_cables_all.json",
+      "error": null
+    },
+    {
+      "tag": "telegeography_landing_points",
+      "url": "https://www.submarinecablemap.com/api/v3/landing-point/landing-point-geo.json",
+      "http_status": 200,
+      "bytes": 361783,
+      "sha256": "779cc045ef9d88a41c26fb512ee7a3065f21c7dd0d1d56bac4e36eab4e990366",
+      "file": "data/raw_api_snapshots_v05/telegeography_landing_points.json",
+      "error": null
+    },
+    {
+      "tag": "pch_ixp_directory",
+      "url": "https://www.pch.net/api/ixp/directory/active",
+      "http_status": 200,
+      "bytes": 672350,
+      "sha256": "677a71cb8a46c8b4db307dfd90598d3ba8c3f1e687fd1c4415814c89b86cbdd3",
+      "file": "data/raw_api_snapshots_v05/pch_ixp_directory.json",
+      "error": null
+    },
+    {
+      "tag": "peeringdb_ix_global",
+      "url": "https://www.peeringdb.com/api/ix",
+      "http_status": 429,
+      "bytes": 0,
+      "sha256": null,
+      "file": null,
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "tag": "peeringdb_fac_global",
+      "url": "https://www.peeringdb.com/api/fac",
+      "http_status": 429,
+      "bytes": 0,
+      "sha256": null,
+      "file": null,
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "tag": "dpga_registry_contents",
+      "url": "https://api.github.com/repos/DPGAlliance/publicgoods-candidates/contents/digitalpublicgoods",
+      "http_status": 200,
+      "bytes": 172771,
+      "sha256": "4354a2b170884699f6622aa3631f1390f38a8838868ae9a3bb57cc1d9e6fa2e7",
+      "file": "data/raw_api_snapshots_v05/dpga_registry_contents.json",
+      "error": null
+    },
+    {
+      "tag": "osv_sample_vuln",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "http_status": 200,
+      "bytes": 20722,
+      "sha256": "79a10c697078f6dd86567ec18810ec86111168c54edf8ec71e06f57b33e80bae",
+      "file": "data/raw_api_snapshots_v05/osv_sample_vuln.json",
+      "error": null
+    },
+    {
+      "tag": "aiid_snapshots_index",
+      "url": "https://incidentdatabase.ai/research/snapshots/",
+      "http_status": 200,
+      "bytes": 145546,
+      "sha256": "2b9a7c77a2c3ce3d8dbe266b9005b1ae8bcbb903fd35f97789fe0ddf56c1edd4",
+      "file": "data/raw_api_snapshots_v05/aiid_snapshots_index.html",
+      "error": null
+    },
+    {
+      "tag": "aiid_incidents_csv",
+      "url": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/backup-20261207100658.tar.bz2",
+      "http_status": 200,
+      "bytes": 1414991,
+      "sha256": "03e28fb3eaea17e9c5337991d03ed0f03b08b25ac1527e02e20f93ee03e0179b",
+      "file": "data/raw_api_snapshots_v05/aiid_incidents.csv",
+      "error": null,
+      "upstream_tarball_sha256": "050dfebdd1a3c809e7492988df65cd5ba388d0e9e4f966c6fe6e0eee9cfb3893"
+    },
+    {
+      "tag": "openssf_openssl",
+      "url": "https://api.securityscorecards.dev/projects/github.com/openssl/openssl",
+      "http_status": 200,
+      "bytes": 7735,
+      "sha256": "ba2a91b113ed347b9d2fd8f9ab0a090646be96a150ccd5a3d8d5ba450005e8c6",
+      "file": "data/raw_api_snapshots_v05/openssf_openssl.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_systemd",
+      "url": "https://api.securityscorecards.dev/projects/github.com/systemd/systemd",
+      "http_status": 200,
+      "bytes": 17578,
+      "sha256": "80a1f047e28464a12d80d872cd312a697c4507f0b503ea00e705d45e5305556a",
+      "file": "data/raw_api_snapshots_v05/openssf_systemd.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_kubernetes",
+      "url": "https://api.securityscorecards.dev/projects/github.com/kubernetes/kubernetes",
+      "http_status": 200,
+      "bytes": 16722,
+      "sha256": "1ad6eefd3dfbb3b374b560edf0030a6181ec5727f128b2730d2e12f889616945",
+      "file": "data/raw_api_snapshots_v05/openssf_kubernetes.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_curl",
+      "url": "https://api.securityscorecards.dev/projects/github.com/curl/curl",
+      "http_status": 200,
+      "bytes": 10462,
+      "sha256": "dba92b09757f24082e0baa92e761b762897439867238ed7be13ab10a3aa33aa9",
+      "file": "data/raw_api_snapshots_v05/openssf_curl.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_cpython",
+      "url": "https://api.securityscorecards.dev/projects/github.com/python/cpython",
+      "http_status": 200,
+      "bytes": 25449,
+      "sha256": "413f3574f9be12def2927e2fd3367a59dc0d856901d2c6ec7546c7dbc48b7591",
+      "file": "data/raw_api_snapshots_v05/openssf_cpython.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_envoy",
+      "url": "https://api.securityscorecards.dev/projects/github.com/envoyproxy/envoy",
+      "http_status": 200,
+      "bytes": 44617,
+      "sha256": "03fb37dbebf3b693ca80b8c85d7296577db5ed3cb06cd7f338dde2c1debdab2f",
+      "file": "data/raw_api_snapshots_v05/openssf_envoy.json",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+name: "RFC Method Comment (DS-RFC-VS9)"
+description: "Submit a red-team critique, denominator review, or methodological proposal on the Open Method RFC."
+title: "[RFC] "
+labels: ["rfc-comment", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for red-teaming the Open Digital Sovereignty Observatory (`DS-RFC-VS9-v0.2.0` / `v0.6.0`).
+        All comments are logged in the public disposition register. Never submit personal data (PII).
+  - type: input
+    id: affiliation
+    attributes:
+      label: "Reviewer Name / Affiliation (or 'Anonymous')"
+      placeholder: "e.g., Jane Doe (Academic Researcher) or Anonymous"
+    validations:
+      required: true
+  - type: dropdown
+    id: coi
+    attributes:
+      label: "Conflict-of-Interest Disclosure"
+      description: "Select your primary sector/affiliation so disposition logs stay transparent."
+      options:
+        - "Independent / Academic"
+        - "Civil Society / Human Rights / DPO"
+        - "Official Statistics / NSO / Multilateral"
+        - "Internet Infrastructure / Open-Source Maintainer"
+        - "Commercial Cloud / Telecom / Platform Vendor"
+        - "Government / Regulator"
+        - "Other (explain below)"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: "Target Department(s) or Schema Section"
+      placeholder: "e.g., D037, D044, D093, schema/coverage-cell.schema.json"
+    validations:
+      required: true
+  - type: checkboxes
+    id: issue_type
+    attributes:
+      label: "Issue Category"
+      options:
+        - label: "Formula / Denominator / Missingness Coding"
+        - label: "Geographic / Legal Jurisdiction Crosswalk"
+        - label: "Data Source Bias or Misattribution"
+        - label: "Privacy / Participant Safety / Do-No-Harm"
+        - label: "Goodhart / Gaming Risk"
+        - label: "Threshold Governance (NOT_PROPOSED policy)"
+        - label: "Independent Assurance (D099)"
+  - type: textarea
+    id: critique
+    attributes:
+      label: "Specific Defect or Proposed Revision"
+      placeholder: "Describe the methodological issue and concrete suggested fix."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Supporting Primary Evidence / URL / Standard Reference"
+      placeholder: "Links to primary documentation, statistical manuals, or reproducible commands."
+    validations:
+      required: false
+  - type: dropdown
+    id: d099
+    attributes:
+      label: "Interest in External Review / D099 Independent Assurance?"
+      options:
+        - "No — submitting comment only"
+        - "Yes — open to external peer review / D099 observer role"
+    validations:
+      required: true

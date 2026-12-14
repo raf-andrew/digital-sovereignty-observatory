@@ -1,0 +1,27 @@
+{
+  "version": "0.5.0",
+  "generated_on": "2026-12-13",
+  "record_status": "DRAFT_PROTOTYPE_NOT_BASELINE",
+  "global_baseline_status": "NOT_ESTABLISHED",
+  "global_guarantee_flag": false,
+  "thresholds_status": "NOT_PROPOSED",
+  "total_unified_cells": 7410,
+  "live_departments_count": 31,
+  "files": {
+    "unified_all_cells_csv": {
+      "file": "exports/global-m49-unified-v0.5-all-cells-2026-12-13.csv",
+      "sha256": "ba517101dbef6f6e7787997a7185b92461c4152e122e323e46c5e5c11ad12e04",
+      "bytes": 3618175
+    },
+    "economy_coverage_summary_csv": {
+      "file": "exports/global-m49-unified-v0.5-coverage-by-economy-2026-12-13.csv",
+      "sha256": "6cc0b6b37f69f5e4edec1c54efbe9870c8af8fea0bc487efc541c83a76a72f70",
+      "bytes": 29327
+    },
+    "offline_html_explorer": {
+      "file": "explorer/index.html",
+      "sha256": "0a6779621f977e8607b7e9d099b5496af9ae9d72202699d4537d859ba1bac48c",
+      "bytes": 3425918
+    }
+  }
+}

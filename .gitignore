@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+# Keep internal strategy/grant drafts & >100 MB raw archives out of public Git
+launch/
+*.tar.bz2

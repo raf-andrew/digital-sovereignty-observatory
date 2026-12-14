@@ -1,0 +1,29 @@
+# Data, Documentation, and Derived Metadata License (CC-BY-4.0)
+
+Copyright 2026 Andrew Wolf — Global Digital Sovereignty Benchmark Program
+
+## 1. Repository Documentation, RFCs, Working Papers, Scorecards, and Derived Coverage Metadata
+
+Unless otherwise noted, all original documentation, Open Method RFCs (`rfc/`), working papers (`paper/`), scorecards (`scorecards/`), observability matrices, and derived coverage-cell JSONL/CSV metadata (`data/*.jsonl`, `exports/*.csv`) in this repository are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+
+- Canonical legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+- Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Under CC BY 4.0 you are free to **Share** (copy and redistribute in any medium or format) and **Adapt** (remix, transform, and build upon the material for any purpose), provided you give appropriate attribution, provide a link to the license, and indicate if changes were made — without suggesting endorsement by the Licensor.
+
+## 2. Software, Schemas, Explorer Code, and Tests
+
+All executable code (`src/`), JSON Schema definitions (`schema/`), automated test suites (`tests/`), CI workflows (`.github/`), and explorer source code (`explorer/`) are licensed under the **Apache License, Version 2.0** (see root `LICENSE`).
+
+## 3. Upstream Archived Raw API Snapshots (`data/raw_api_snapshots*/`)
+
+Raw third-party API payloads archived for SHA-256 reproducibility retain the original licenses and terms of their respective data custodians, including:
+- **World Bank Group (WDI / PIP / SPI / Data360 GTMI):** CC-BY-4.0
+- **UN Statistics Division (UN SDG API):** UN Open Data / public statistical terms
+- **OONI (Open Observatory of Network Interference):** CC0 / public domain
+- **Our World in Data / Ember Energy:** CC-BY-4.0
+- **Epoch AI (Notable AI Models):** CC-BY
+- **AI Incident Database (AIID):** CC-BY-SA / open research snapshot terms
+- **OpenSSF Scorecard:** Apache-2.0
+- **CISA Known Exploited Vulnerabilities (KEV):** US Government Public Domain
+- **TeleGeography, Packet Clearing House (PCH), CelesTrak, RoVista, APNIC Labs, RIPEstat, DPGA, FIRST EPSS, Debian Reproducible Builds:** respective public open-data custodian terms recorded in each cell's `access_terms` field.

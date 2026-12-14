@@ -1,0 +1,487 @@
+<!DOCTYPE html><html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<link href="/static/style.css" type="text/css" rel="stylesheet" />
+<title>Overview of various statistics about reproducible builds</title></head>
+<body class="wrapper" onload="selectSearch()">
+<header class="head">
+<a href="/debian/reproducible.html"><h2>Debian navigation</h2></a>
+<ul class="menu">
+  <h4>Suite/architecture overviews</h4>
+  <li>
+    Tested architectures:
+    <ul class="children">
+      <li>
+        <a class='current'
+           href="/debian/unstable/index_suite_amd64_stats.html">
+          amd64
+        </a>
+        <a class=''
+           href="/debian/unstable/index_suite_arm64_stats.html">
+          arm64
+        </a>
+      </li>
+    </ul>
+  </li>
+  <li>Tested suites:
+    <ul class="children">
+      <li>
+        <a class=''
+           href="/debian/bookworm/index_suite_amd64_stats.html">
+          bookworm
+        </a>
+        <a class=''
+           href="/debian/trixie/index_suite_amd64_stats.html">
+          trixie
+        </a>
+        <a class=''
+           href="/debian/forky/index_suite_amd64_stats.html">
+          forky
+        </a>
+        <a class='current'
+           href="/debian/unstable/index_suite_amd64_stats.html">
+          unstable
+        </a>
+        <a class=''
+           href="/debian/experimental/index_suite_amd64_stats.html">
+          experimental
+        </a>
+      </li>
+    </ul>
+  </li>
+  <h4>Test results statistics</h4>
+  <li >
+    Results for
+    <a href="/debian/unstable/index_suite_amd64_stats.html"
+       title="Overview for unstable/amd64">
+      <b>unstable/amd64</b>
+    </a>
+    <ul class="children">
+      <li>
+        Unreproducible packages:
+        <ul class="children">
+          <li >
+            <a href="/debian/unstable/amd64/index_notes.html"
+               title="Show all packages with known issues or notes">
+              with notes
+            </a>
+          </li>
+          <li >
+            <a href="/debian/unstable/amd64/index_no_notes.html"
+               title="Show all packages that have not been investigated">
+              without notes
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li>Other package states:<ul class="children">
+        <li>
+        <a href="/debian/unstable/amd64/index_reproducible.html"
+           target="_parent" title="reproducible">
+          <img src="/static/weather-clear.png" alt="reproducible icon" />
+        </a>
+        <a href="/debian/unstable/amd64/index_FTBR.html" target="_parent"
+           title="unreproducible">
+          <img src="/static/weather-showers-scattered.png" alt="FTBR icon" />
+        </a>
+        <a href="/debian/unstable/amd64/index_FTBFS.html" target="_parent"
+           title="Failed To Build From Source">
+          <img src="/static/weather-storm.png" alt="FTBFS icon" />
+        </a>
+        <a href="/debian/unstable/amd64/index_timeout.html" target="_parent"
+           title="Build timed out">
+          <img src="/static/Current_event_clock.png" alt="timeout icon" />
+        </a>
+        <a href="/debian/unstable/amd64/index_depwait.html" target="_parent"
+           title="failed to install build dependencies">
+          <img src="/static/weather-snow.png" alt="depwait icon" />
+        </a>
+        <a href="/debian/unstable/amd64/index_not_for_us.html" target="_parent"
+           title="should not build on this architecture">
+          <img src="/static/weather-few-clouds-night.png" alt="not_for_us icon" />
+            </a>
+        <a href="/debian/unstable/amd64/index_404.html" target="_parent"
+           title="failed to download the source package">
+          <img src="/static/weather-severe-alert.png" alt="404 icon" />
+        </a>
+        <a href="/debian/unstable/amd64/index_blacklisted.html" target="_parent"
+           title="blacklisted">
+          <img src="/static/error.png" alt="blacklisted icon" />
+        </a>
+        </li>
+      </ul></li>
+      <li >
+        <a href="/debian/unstable/amd64/index_pkg_sets.html"
+           title="Show stats for tracked sets of packages">
+          package sets
+        </a>
+      </li>
+      <li>Recently tested packages:<ul>
+          <li >
+            <a href="/debian/unstable/amd64/index_last_24h.html"
+               title="Show packages tested in the last 24 hours">
+            last 24h
+        </a></li>
+          <li >
+            <a href="/debian/unstable/amd64/index_last_48h.html"
+               title="Show packages tested in the last 48 hours">
+            last 48h
+        </a></li>
+      </ul></li>
+      <li >
+        <a href="/debian/unstable/amd64/index_all_abc.html"
+           title="Show all tested packages (in alphabetical order!)">
+          all tested packages
+        </a>
+      </li>
+      <li >
+        <a href="/debian/unstable/amd64/index_buildinfos.html"
+           title="Show all packages with .buildinfo files">
+          packages with .buildinfo files
+        </a>
+      </li>
+      <li >
+        <a href="/debian/unstable/amd64/index_no_buildinfos.html"
+           title="Show all packages without .buildinfo files">
+          packages without .buildinfo files
+        </a>
+      </li>
+    </ul>
+  </li>
+  <li >
+    <a href="/debian/index_amd64_scheduled.html"
+       title="Show packages currently scheduled for testing on amd64">
+      Scheduled
+    </a> for amd64
+  </li>
+  <li >
+    <a href="/debian/unstable/index_dd-list.html"
+       title="Show maintainers of unreproducible packages in unstable">
+      Maintainers of <img src="/static/weather-showers-scattered.png"
+                          alt="Unreproducible packages">
+    </a> in unstable
+  </li>
+</ul>
+<ul class="menu new-menu">
+  <h4>Reproducible Debian overview</h4>
+  <li class='active'>
+    <a href="/debian/">Development dashboard</a></br>
+  </li>
+  <li >
+    <a href="/debian/index_oldsuites">Past releases dashboard</a></br>
+  </li>
+
+  <li >
+    Categorized <a href="/debian/index_issues.html">issues</a>
+  </li>
+  <li >
+    <a href="/debian/index_bugs.html">Bugs filed</a>
+  </li>
+  <li >
+    <a href="/debian/index_variations.html">Variations tested</a>
+  </li>
+  <li >
+    <a href="/debian/index_notify.html" title="notify icon">
+      Packages with notifications enabled ⚑
+ </a>
+  </li>
+  <li >
+    <a href="/debian/index_repositories.html">
+      Repositories overview
+    </a>
+  </li>
+  <li><ul>Backend related
+    <li >
+      <a href="/debian/index_breakages.html">Broken pieces</a>
+    </li>
+    <li >
+      <a href="https://jenkins.debian.net/userContent/about.html#_reproducible_builds_jobs"
+      target="_blank">Documentation</a><br />
+      (eg. on manual scheduling)
+    </li>
+    <li >
+      <a href="/debian/index_performance.html">Performance stats</a>
+    </li>
+    <li><ul>Health monitoring
+      <li >
+        <a href="/debian/index_nodes_health.html">node overview</a>
+      </li>
+      <li >
+        <a href="/debian/index_job_health.html">job overview</a>
+      </li>
+      <li >
+        <a href="/debian/index_nodes_daily_graphs.html">daily graphs</a>
+      </li>
+      <li >
+        <a href="/debian/index_nodes_weekly_graphs.html">weekly graphs</a>
+      </li>
+      <li >
+        <a href="/debian/index_nodes_monthly_graphs.html">monthly graphs</a>
+      </li>
+      <li >
+        <a href="/debian/index_nodes_yearly_graphs.html">yearly graphs</a>
+      </li>
+    </ul></li>
+  </ul></li>
+</ul>
+<ul class="reproducible-links new-menu children">
+  <h4>The Reproducible Builds project</h4>
+  <li>
+    <a href="https://reproducible-builds.org">reproducible-builds.org</a><br />
+    Reproducible Builds - <a href="https://Reproducible-builds.org/docs/">Docs</a>&bull; <a href="https://reproducible-builds.org/news/">News</a><br />
+    Reproducible Builds in Debian - <a href="https://wiki.debian.org/ReproducibleBuilds">Wiki</a><br />
+    <a href="https://reproducible-builds.org/specs/source-date-epoch/">SOURCE_DATE_EPOCH specification</a><br />
+  </li>
+  <li>
+    <a href="https://reproduce.debian.net/">reproduce.debian.net</a> aims for 100% bit-for-bit identical rebuilds of Debian
+  </li>
+  <li>
+    <a href="https://reproducible-builds.org/citests/">other CI tests</a>
+  </li>
+</ul>
+</header>
+<div class="mainbody">
+<h2>Overview of various statistics about reproducible builds</h2>
+<ul>
+   Please also visit the more general website <li><a href="https://reproducible-builds.org">Reproducible-builds.org</a></li> where <em>reproducible builds</em> are explained in more detail than just <em>bit by bit identical rebuilds to enable verifcation of the sources used to build</em>.
+   We think that reproducible builds should become the norm, so we wrote <li><a href="https://reproducible-builds.org/howto">How to make your software reproducible</a></li>.
+   Also aimed at the free software world at large, is the first specification we have written: the <li><a href="https://reproducible-builds.org/specs/source-date-epoch/">SOURCE_DATE_EPOCH specification</a></li>.
+</ul>
+<ul>
+   These pages are showing the <em>potential</em> of <li><a href="https://wiki.debian.org/ReproducibleBuilds" target="_blank">reproducible builds of Debian packages</a></li>.
+   The results shown were obtained by <a href="https://jenkins.debian.net/view/reproducible">several jobs</a> running on
+   <a href="https://jenkins.debian.net/userContent/about.html#_reproducible_builds_jobs">jenkins.debian.net</a>.
+   Thanks to <a href="https://www.ionos.com">IONOS</a> for donating the virtual machines this is running on!
+</ul>
+<form action="https://tests.reproducible-builds.org/redirect" method="GET">https://tests.reproducible-builds.org/
+<input type="text" name="SrcPkg" placeholder="Type my friend.." value="haskell-conduit" />
+<input type="submit" value="submit source package name" />
+</form>
+<ul>
+   We are reachable via IRC (<code>#debian-reproducible</code> and <code>#reproducible-builds</code> on OFTC),
+   or <a href=mailto:reproducible-builds@lists.alioth.debian.org>email</a>,
+   and we care about free software in general,
+   so whether you are an upstream developer or working on another distribution, or have any other feedback - we'd love to hear from you!
+   Besides Debian we are also testing 
+   <li><a href="/coreboot/">coreboot</a></li>,
+   <li><a href="/openwrt/">OpenWrt</a></li>, 
+   <li><a href="/netbsd/">NetBSD</a></li> 
+   and <li><a href="/freebsd/">FreeBSD</a></li>. 
+.
+   <li><a href="https://reproducible.archlinux.org/">Arch Linux</a></li>, 
+   <li><a href="http://rb.zq1.de/">openSUSE</a></li>, 
+   <li><a href="https://r13y.com/">NixOS</a></li>, 
+   <li><a href="https://qa.guix.gnu.org/reproducible-builds">Guix</a></li> and 
+   <li><a href="https://verification.f-droid.org/">F-Droid</a></li> are also being tested elsewhere.
+   Testing of 
+   <a href="/rpms/fedora-23.html">Fedora</a> 
+   has sadly been suspended for now. 
+ We can test more projects, if <em>you</em> contribute!
+</ul>
+<p>
+<table class="main"><tr><th class="left">suite</th><th class="center">all source packages</th><th class="center">
+<a href="/debian///index_reproducible.html" target="_parent"><img src="/static/weather-clear.png" alt="reproducible icon" /></a>
+reproducible packages</th><th class="center">
+<a href="/debian///index_FTBR.html" target="_parent"><img src="/static/weather-showers-scattered.png" alt="FTBR icon" /></a>
+unreproducible packages</th><th class="center">
+<a href="/debian///index_FTBFS.html" target="_parent"><img src="/static/weather-storm.png" alt="FTBFS icon" /></a>
+packages failing to build</th><th class="center">
+<a href="/debian///index_timeout.html" target="_parent"><img src="/static/Current_event_clock.png" alt="timeout icon" /></a>
+packages timing out</th><th class="center">
+<a href="/debian///index_depwait.html" target="_parent"><img src="/static/weather-snow.png" alt="depwait icon" /></a>
+packages in depwait state</th><th class="center">
+<a href="/debian///index_not_for_us.html" target="_parent"><img src="/static/weather-few-clouds-night.png" alt="not_for_us icon" /></a>
+not for this architecture</th><th class="center">
+<a href="/debian///index_blacklisted.html" target="_parent"><img src="/static/error.png" alt="blacklisted icon" /></a>
+blacklisted</th></tr>
+<tr><td class="left"><a href="/debian/forky/amd64">forky/amd64</a></td><td>40302
+</td><td>38687 / 96.0%</td><td>1014 / 2.5%</td><td>461 / 1.1%</td><td>6 / 0.0%</td><td>4 / 0.0%</td><td>50 / 0.1%</td><td>18 / 0.0%</td></tr>
+<tr><td class="left"><a href="/debian/forky/arm64">forky/arm64</a></td><td>40302
+</td><td>38526 / 95.6%</td><td>936 / 2.3%</td><td>539 / 1.3%</td><td>79 / 0.2%</td><td>27 / 0.1%</td><td>174 / 0.4%</td><td>18 / 0.0%</td></tr>
+<tr><td class="left"><a href="/debian/unstable/amd64">unstable/amd64</a></td><td>42080
+</td><td>39992 / 95.0%</td><td>1063 / 2.5%</td><td>687 / 1.6%</td><td>14 / 0.0%</td><td>140 / 0.3%</td><td>56 / 0.1%</td><td>30 / 0.1%</td></tr>
+<tr><td class="left"><a href="/debian/unstable/arm64">unstable/arm64</a></td><td>42080
+</td><td>39824 / 94.6%</td><td>970 / 2.3%</td><td>760 / 1.8%</td><td>51 / 0.1%</td><td>189 / 0.4%</td><td>200 / 0.5%</td><td>36 / 0.1%</td></tr>
+<tr><td class="left"><a href="/debian/experimental/amd64">experimental/amd64</a></td><td>651
+</td><td>474 / 72.9%</td><td>40 / 6.2%</td><td>82 / 12.6%</td><td>5 / 0.8%</td><td>47 / 7.2%</td><td>2 / 0.3%</td><td>0 / 0.0%</td></tr>
+<tr><td class="left"><a href="/debian/experimental/arm64">experimental/arm64</a></td><td>651
+</td><td>464 / 71.5%</td><td>27 / 4.2%</td><td>106 / 16.3%</td><td>0 / 0.0%</td><td>48 / 7.4%</td><td>3 / 0.5%</td><td>0 / 0.0%</td></tr>
+</table>
+</p><p style="clear:both;">
+ <a href="/debian/forky/amd64"><img src="/debian/forky/amd64/stats_pkg_state.png" class="halfview" alt="forky/amd64 stats"></a>
+ <a href="/debian/forky/arm64"><img src="/debian/forky/arm64/stats_pkg_state.png" class="halfview" alt="forky/arm64 stats"></a>
+<p style="clear:both;"><center>
+<a href="/debian/forky/amd64/pkg_set_essential.html"  title="Reproducibility status for packages in forky/amd64 from 'essential'"><img src="/debian/forky/amd64/stats_meta_pkg_state_essential-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'essential'"></a>
+<a href="/debian/forky/amd64/pkg_set_required.html"  title="Reproducibility status for packages in forky/amd64 from 'required'"><img src="/debian/forky/amd64/stats_meta_pkg_state_required-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'required'"></a>
+<a href="/debian/forky/amd64/pkg_set_important.html"  title="Reproducibility status for packages in forky/amd64 from 'important'"><img src="/debian/forky/amd64/stats_meta_pkg_state_important-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'important'"></a>
+<a href="/debian/forky/amd64/pkg_set_build-essential.html"  title="Reproducibility status for packages in forky/amd64 from 'build-essential'"><img src="/debian/forky/amd64/stats_meta_pkg_state_build-essential-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'build-essential'"></a>
+<a href="/debian/forky/amd64/pkg_set_build-essential-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'build-essential-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_build-essential-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'build-essential-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_popcon_top1337-installed-sources.html"  title="Reproducibility status for packages in forky/amd64 from 'popcon_top1337-installed-sources'"><img src="/debian/forky/amd64/stats_meta_pkg_state_popcon_top1337-installed-sources-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'popcon_top1337-installed-sources'"></a>
+<a href="/debian/forky/amd64/pkg_set_key_packages.html"  title="Reproducibility status for packages in forky/amd64 from 'key_packages'"><img src="/debian/forky/amd64/stats_meta_pkg_state_key_packages-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'key_packages'"></a>
+<a href="/debian/forky/amd64/pkg_set_installed_on_debian.org.html"  title="Reproducibility status for packages in forky/amd64 from 'installed_on_debian.org'"><img src="/debian/forky/amd64/stats_meta_pkg_state_installed_on_debian.org-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'installed_on_debian.org'"></a>
+<a href="/debian/forky/amd64/pkg_set_had_a_DSA.html"  title="Reproducibility status for packages in forky/amd64 from 'had_a_DSA'"><img src="/debian/forky/amd64/stats_meta_pkg_state_had_a_DSA-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'had_a_DSA'"></a>
+<a href="/debian/forky/amd64/pkg_set_cii-census.html"  title="Reproducibility status for packages in forky/amd64 from 'cii-census'"><img src="/debian/forky/amd64/stats_meta_pkg_state_cii-census-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'cii-census'"></a>
+<a href="/debian/forky/amd64/pkg_set_cloud-image.html"  title="Reproducibility status for packages in forky/amd64 from 'cloud-image'"><img src="/debian/forky/amd64/stats_meta_pkg_state_cloud-image-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'cloud-image'"></a>
+<a href="/debian/forky/amd64/pkg_set_cloud-image_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'cloud-image_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_cloud-image_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'cloud-image_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_gnome.html"  title="Reproducibility status for packages in forky/amd64 from 'gnome'"><img src="/debian/forky/amd64/stats_meta_pkg_state_gnome-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'gnome'"></a>
+<a href="/debian/forky/amd64/pkg_set_gnome_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'gnome_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_gnome_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'gnome_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_kde.html"  title="Reproducibility status for packages in forky/amd64 from 'kde'"><img src="/debian/forky/amd64/stats_meta_pkg_state_kde-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'kde'"></a>
+<a href="/debian/forky/amd64/pkg_set_kde_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'kde_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_kde_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'kde_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_mate.html"  title="Reproducibility status for packages in forky/amd64 from 'mate'"><img src="/debian/forky/amd64/stats_meta_pkg_state_mate-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'mate'"></a>
+<a href="/debian/forky/amd64/pkg_set_mate_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'mate_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_mate_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'mate_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_xfce.html"  title="Reproducibility status for packages in forky/amd64 from 'xfce'"><img src="/debian/forky/amd64/stats_meta_pkg_state_xfce-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'xfce'"></a>
+<a href="/debian/forky/amd64/pkg_set_xfce_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'xfce_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_xfce_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'xfce_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_CIP.html"  title="Reproducibility status for packages in forky/amd64 from 'CIP'"><img src="/debian/forky/amd64/stats_meta_pkg_state_CIP-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'CIP'"></a>
+<a href="/debian/forky/amd64/pkg_set_CIP_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'CIP_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_CIP_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'CIP_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_debian-edu.html"  title="Reproducibility status for packages in forky/amd64 from 'debian-edu'"><img src="/debian/forky/amd64/stats_meta_pkg_state_debian-edu-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'debian-edu'"></a>
+<a href="/debian/forky/amd64/pkg_set_debian-edu_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'debian-edu_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_debian-edu_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'debian-edu_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_freedombox.html"  title="Reproducibility status for packages in forky/amd64 from 'freedombox'"><img src="/debian/forky/amd64/stats_meta_pkg_state_freedombox-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'freedombox'"></a>
+<a href="/debian/forky/amd64/pkg_set_freedombox_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'freedombox_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_freedombox_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'freedombox_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_grml.html"  title="Reproducibility status for packages in forky/amd64 from 'grml'"><img src="/debian/forky/amd64/stats_meta_pkg_state_grml-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'grml'"></a>
+<a href="/debian/forky/amd64/pkg_set_grml_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'grml_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_grml_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'grml_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_tails.html"  title="Reproducibility status for packages in forky/amd64 from 'tails'"><img src="/debian/forky/amd64/stats_meta_pkg_state_tails-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'tails'"></a>
+<a href="/debian/forky/amd64/pkg_set_tails_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'tails_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_tails_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'tails_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_pureos_default_install.html"  title="Reproducibility status for packages in forky/amd64 from 'pureos_default_install'"><img src="/debian/forky/amd64/stats_meta_pkg_state_pureos_default_install-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'pureos_default_install'"></a>
+<a href="/debian/forky/amd64/pkg_set_pureos_default_install_build-depends.html"  title="Reproducibility status for packages in forky/amd64 from 'pureos_default_install_build-depends'"><img src="/debian/forky/amd64/stats_meta_pkg_state_pureos_default_install_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'pureos_default_install_build-depends'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-accessibility.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-accessibility'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-accessibility-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-accessibility'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-boot.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-boot'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-boot-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-boot'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-lua.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-lua'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-lua-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-lua'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-med.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-med'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-med-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-med'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-ocaml.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-ocaml'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-ocaml-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-ocaml'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-on-mobile-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-on-mobile-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-on-mobile-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-on-mobile-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-python.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-python'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-python-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-python'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-qa.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-qa'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-qa-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-qa'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-science.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-science'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-science-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-science'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_debian-x.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_debian-x'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_debian-x-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_debian-x'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-android-tools-devel.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-android-tools-devel'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-android-tools-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-android-tools-devel'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-erlang-devel.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-erlang-devel'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-erlang-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-erlang-devel'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-fonts-devel.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-fonts-devel'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-fonts-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-fonts-devel'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-games-devel.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-games-devel'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-games-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-games-devel'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-golang-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-golang-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-golang-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-golang-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-grass-devel.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-grass-devel'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-grass-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-grass-devel'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-haskell-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-haskell-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-haskell-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-haskell-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-java-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-java-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-java-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-java-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-javascript-devel.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-javascript-devel'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-javascript-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-javascript-devel'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-multimedia-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-multimedia-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-multimedia-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-multimedia-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-perl-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-perl-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-perl-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-perl-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-php-pear.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-php-pear'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-php-pear-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-php-pear'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-openstack.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-openstack'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-openstack-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-openstack'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-r.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-r'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-r-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-r'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-ruby-extras-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-ruby-extras-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-ruby-extras-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-ruby-extras-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_pkg-rust-maintainers.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_pkg-rust-maintainers'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_pkg-rust-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_pkg-rust-maintainers'"></a>
+<a href="/debian/forky/amd64/pkg_set_maint_reproducible-builds.html"  title="Reproducibility status for packages in forky/amd64 from 'maint_reproducible-builds'"><img src="/debian/forky/amd64/stats_meta_pkg_state_maint_reproducible-builds-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/amd64 from 'maint_reproducible-builds'"></a>
+</center></p>
+<p style="clear:both;"><center>
+<a href="/debian/forky/arm64/pkg_set_essential.html"  title="Reproducibility status for packages in forky/arm64 from 'essential'"><img src="/debian/forky/arm64/stats_meta_pkg_state_essential-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'essential'"></a>
+<a href="/debian/forky/arm64/pkg_set_required.html"  title="Reproducibility status for packages in forky/arm64 from 'required'"><img src="/debian/forky/arm64/stats_meta_pkg_state_required-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'required'"></a>
+<a href="/debian/forky/arm64/pkg_set_important.html"  title="Reproducibility status for packages in forky/arm64 from 'important'"><img src="/debian/forky/arm64/stats_meta_pkg_state_important-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'important'"></a>
+<a href="/debian/forky/arm64/pkg_set_build-essential.html"  title="Reproducibility status for packages in forky/arm64 from 'build-essential'"><img src="/debian/forky/arm64/stats_meta_pkg_state_build-essential-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'build-essential'"></a>
+<a href="/debian/forky/arm64/pkg_set_build-essential-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'build-essential-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_build-essential-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'build-essential-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_popcon_top1337-installed-sources.html"  title="Reproducibility status for packages in forky/arm64 from 'popcon_top1337-installed-sources'"><img src="/debian/forky/arm64/stats_meta_pkg_state_popcon_top1337-installed-sources-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'popcon_top1337-installed-sources'"></a>
+<a href="/debian/forky/arm64/pkg_set_key_packages.html"  title="Reproducibility status for packages in forky/arm64 from 'key_packages'"><img src="/debian/forky/arm64/stats_meta_pkg_state_key_packages-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'key_packages'"></a>
+<a href="/debian/forky/arm64/pkg_set_installed_on_debian.org.html"  title="Reproducibility status for packages in forky/arm64 from 'installed_on_debian.org'"><img src="/debian/forky/arm64/stats_meta_pkg_state_installed_on_debian.org-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'installed_on_debian.org'"></a>
+<a href="/debian/forky/arm64/pkg_set_had_a_DSA.html"  title="Reproducibility status for packages in forky/arm64 from 'had_a_DSA'"><img src="/debian/forky/arm64/stats_meta_pkg_state_had_a_DSA-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'had_a_DSA'"></a>
+<a href="/debian/forky/arm64/pkg_set_cii-census.html"  title="Reproducibility status for packages in forky/arm64 from 'cii-census'"><img src="/debian/forky/arm64/stats_meta_pkg_state_cii-census-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'cii-census'"></a>
+<a href="/debian/forky/arm64/pkg_set_cloud-image.html"  title="Reproducibility status for packages in forky/arm64 from 'cloud-image'"><img src="/debian/forky/arm64/stats_meta_pkg_state_cloud-image-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'cloud-image'"></a>
+<a href="/debian/forky/arm64/pkg_set_cloud-image_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'cloud-image_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_cloud-image_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'cloud-image_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_gnome.html"  title="Reproducibility status for packages in forky/arm64 from 'gnome'"><img src="/debian/forky/arm64/stats_meta_pkg_state_gnome-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'gnome'"></a>
+<a href="/debian/forky/arm64/pkg_set_gnome_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'gnome_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_gnome_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'gnome_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_kde.html"  title="Reproducibility status for packages in forky/arm64 from 'kde'"><img src="/debian/forky/arm64/stats_meta_pkg_state_kde-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'kde'"></a>
+<a href="/debian/forky/arm64/pkg_set_kde_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'kde_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_kde_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'kde_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_mate.html"  title="Reproducibility status for packages in forky/arm64 from 'mate'"><img src="/debian/forky/arm64/stats_meta_pkg_state_mate-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'mate'"></a>
+<a href="/debian/forky/arm64/pkg_set_mate_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'mate_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_mate_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'mate_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_xfce.html"  title="Reproducibility status for packages in forky/arm64 from 'xfce'"><img src="/debian/forky/arm64/stats_meta_pkg_state_xfce-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'xfce'"></a>
+<a href="/debian/forky/arm64/pkg_set_xfce_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'xfce_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_xfce_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'xfce_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_CIP.html"  title="Reproducibility status for packages in forky/arm64 from 'CIP'"><img src="/debian/forky/arm64/stats_meta_pkg_state_CIP-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'CIP'"></a>
+<a href="/debian/forky/arm64/pkg_set_CIP_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'CIP_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_CIP_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'CIP_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_debian-edu.html"  title="Reproducibility status for packages in forky/arm64 from 'debian-edu'"><img src="/debian/forky/arm64/stats_meta_pkg_state_debian-edu-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'debian-edu'"></a>
+<a href="/debian/forky/arm64/pkg_set_debian-edu_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'debian-edu_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_debian-edu_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'debian-edu_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_freedombox.html"  title="Reproducibility status for packages in forky/arm64 from 'freedombox'"><img src="/debian/forky/arm64/stats_meta_pkg_state_freedombox-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'freedombox'"></a>
+<a href="/debian/forky/arm64/pkg_set_freedombox_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'freedombox_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_freedombox_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'freedombox_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_grml.html"  title="Reproducibility status for packages in forky/arm64 from 'grml'"><img src="/debian/forky/arm64/stats_meta_pkg_state_grml-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'grml'"></a>
+<a href="/debian/forky/arm64/pkg_set_grml_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'grml_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_grml_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'grml_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_tails.html"  title="Reproducibility status for packages in forky/arm64 from 'tails'"><img src="/debian/forky/arm64/stats_meta_pkg_state_tails-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'tails'"></a>
+<a href="/debian/forky/arm64/pkg_set_tails_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'tails_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_tails_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'tails_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_pureos_default_install.html"  title="Reproducibility status for packages in forky/arm64 from 'pureos_default_install'"><img src="/debian/forky/arm64/stats_meta_pkg_state_pureos_default_install-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'pureos_default_install'"></a>
+<a href="/debian/forky/arm64/pkg_set_pureos_default_install_build-depends.html"  title="Reproducibility status for packages in forky/arm64 from 'pureos_default_install_build-depends'"><img src="/debian/forky/arm64/stats_meta_pkg_state_pureos_default_install_build-depends-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'pureos_default_install_build-depends'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-accessibility.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-accessibility'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-accessibility-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-accessibility'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-boot.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-boot'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-boot-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-boot'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-lua.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-lua'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-lua-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-lua'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-med.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-med'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-med-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-med'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-ocaml.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-ocaml'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-ocaml-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-ocaml'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-on-mobile-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-on-mobile-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-on-mobile-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-on-mobile-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-python.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-python'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-python-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-python'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-qa.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-qa'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-qa-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-qa'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-science.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-science'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-science-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-science'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_debian-x.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_debian-x'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_debian-x-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_debian-x'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-android-tools-devel.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-android-tools-devel'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-android-tools-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-android-tools-devel'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-erlang-devel.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-erlang-devel'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-erlang-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-erlang-devel'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-fonts-devel.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-fonts-devel'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-fonts-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-fonts-devel'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-games-devel.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-games-devel'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-games-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-games-devel'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-golang-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-golang-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-golang-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-golang-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-grass-devel.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-grass-devel'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-grass-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-grass-devel'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-haskell-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-haskell-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-haskell-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-haskell-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-java-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-java-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-java-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-java-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-javascript-devel.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-javascript-devel'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-javascript-devel-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-javascript-devel'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-multimedia-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-multimedia-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-multimedia-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-multimedia-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-perl-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-perl-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-perl-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-perl-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-php-pear.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-php-pear'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-php-pear-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-php-pear'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-openstack.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-openstack'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-openstack-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-openstack'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-r.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-r'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-r-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-r'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-ruby-extras-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-ruby-extras-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-ruby-extras-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-ruby-extras-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_pkg-rust-maintainers.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_pkg-rust-maintainers'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_pkg-rust-maintainers-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_pkg-rust-maintainers'"></a>
+<a href="/debian/forky/arm64/pkg_set_maint_reproducible-builds.html"  title="Reproducibility status for packages in forky/arm64 from 'maint_reproducible-builds'"><img src="/debian/forky/arm64/stats_meta_pkg_state_maint_reproducible-builds-thumbnail.png" class="metaoverview" alt="Reproducibility status for packages in forky/arm64 from 'maint_reproducible-builds'"></a>
+</center></p>
+ <a href="/debian/unstable/amd64"><img src="/debian/unstable/amd64/stats_pkg_state.png" class="halfview" alt="unstable/amd64 stats"></a>
+ <a href="/debian/unstable/arm64"><img src="/debian/unstable/arm64/stats_pkg_state.png" class="halfview" alt="unstable/arm64 stats"></a>
+ <a href="/debian/experimental/amd64"><img src="/debian/experimental/amd64/stats_pkg_state.png" class="halfview" alt="experimental/amd64 stats"></a>
+ <a href="/debian/experimental/arm64"><img src="/debian/experimental/arm64/stats_pkg_state.png" class="halfview" alt="experimental/arm64 stats"></a>
+</p>
+<p><table class="main"><tr><th class="left">Various reproducibility statistics</th><th class="center">source based</th>
+<th class="center">amd64</th>
+<th class="center">arm64</th>
+</tr>
+<tr><td class="left">identified <a href="/debian/index_issues.html">distinct and categorized issues</a></td><td></td><td colspan="2"></td></tr>
+<tr><td class="left">total number of identified issues in packages</td><td></td><td colspan="2"></td></tr>
+<tr><td class="left">packages with notes about these issues</td><td></td><td colspan="2"></td></tr>
+<tr><td class="left">packages in unstable with issues but without identified ones</td><td></td><td><a href="/debian/unstable/amd64/index_no_notes.html">1089</a> / 2.6%</td><td><a href="/debian/unstable/arm64/index_no_notes.html">1128</a> / 2.7%</td></tr>
+<tr><td class="left">&nbsp;&nbsp;- unreproducible ones</a></td><td></td><td>577 / 1.4%</td><td>550 / 1.3%</td></tr>
+<tr><td class="left">&nbsp;&nbsp;- failing to build</a></td><td></td><td>512 / 1.2%</td><td>577 / 1.4%</td></tr>
+<tr><td class="left">packages in unstable which need to be fixed</td><td></td><td>1750 / 4.1%</td><td>1730 / 4.1%</td></tr>
+<tr><td class="left">packages in forky with issues but without identified ones</td><td></td><td><a href="/debian/forky/amd64/index_no_notes.html">1493</a> / 3.7%</td><td><a href="/debian/forky/arm64/index_no_notes.html">1493</a> / 3.7%</td></tr>
+<tr><td class="left">&nbsp;&nbsp;- unreproducible ones</a></td><td></td><td>1014 / 2.5%</td><td>936 / 2.3%</td></tr>
+<tr><td class="left">&nbsp;&nbsp;- failing to build</a></td><td></td><td>461 / 1.1%</td><td>539 / 1.3%</td></tr>
+<tr><td class="left">packages in forky which need to be fixed</td><td></td><td>1475 / 3.6%</td><td>1475 / 3.6%</td></tr>
+<tr><td class="left">committers to <a href="https://salsa.debian.org/reproducible-builds/reproducible-notes" target="_parent">notes.git</a> (in the last three months)</td><td>9</td><td colspan="2"></td></tr>
+<tr><td class="left">committers to notes.git (in total)</td><td>110</td><td colspan="2"></td></tr>
+<tr><td class="left">packages <a href="/debian/index_repositories.html">modified in our toolchain</a> (in unstable)</td><td>0</td><td colspan="2"></td></tr>
+</table>
+</p><p style="clear:both;">
+ <a href="/debian/stats_notes.png"><img src="/debian/stats_notes.png" class=halfview alt="Packages which have notes"></a>
+ <a href="/debian/stats_issues.png"><img src="/debian/stats_issues.png" class=halfview alt="Identified issues"></a>
+</p><p style="clear:both;">
+<a href="index_performance.html">Build network performance stats</a> and an <a href="index_oldsuites.html">overview about released suites</a> are also available.
+</p>
+<hr id="footer_separator" />
+<p style="font-size:0.9em;">
+  <div id="page_footer">
+    This page was built by the jenkins job <a href="https://jenkins.debian.net/job/reproducible_html_dashboard/"> reproducible_html_dashboard</a>
+    which is configured via this <a href="https://salsa.debian.org/qa/jenkins.debian.net">git repo</a>.
+    There is more information
+    <a href="/userContent/about.html">about jenkins.debian.net</a>
+    and about <a href="https://wiki.debian.org/ReproducibleBuilds"> reproducible builds of Debian</a>
+    available elsewhere.
+    <br /> Please send technical feedback about this setup to <a href="mailto:qa-jenkins-dev@lists.alioth.debian.org">the Debian jenkins development list</a>,
+    or as a <a href="https://www.debian.org/Bugs/Reporting">bug report against the <tt>jenkins.debian.org</tt> package</a>.
+    Feedback about specific job results should go to their respective lists and/or the BTS.
+    <br />
+    The code of <a href="https://salsa.debian.org/qa/jenkins.debian.net">jenkins.debian.net</a>
+    is mostly GPL-2 licensed. The weather icons are public domain and were taken from the
+    <a href="http://tango.freedesktop.org/Tango_Icon_Library" target=_blank> Tango Icon Library</a>.
+    Copyright 2014-2024 <a href="mailto:holger@layer-acht.org">Holger Levsen</a>
+    and <a href="https://jenkins.debian.net/userContent/thanks.html">many others</a>.
+    <br /> Last update: 2026-12-13 17:02 UTC
+  </div>
+</p>
+</div>
+</body></html>

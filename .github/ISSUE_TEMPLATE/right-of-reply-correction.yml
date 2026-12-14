@@ -1,0 +1,39 @@
+name: "Custodian / Economy Right-of-Reply & Factual Correction"
+description: "Report a factual discrepancy, updated official dataset, or source conflict (ODIN/RDR-style right-of-reply)."
+title: "[Correction] "
+labels: ["right-of-reply", "data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Data custodians, national statistical offices, regulators, and independent researchers may use this form
+        to inspect and contest any cell value or missingness status. Verified corrections are published as versioned
+        overlays without silently altering frozen historical snapshots.
+  - type: input
+    id: cell_or_economy
+    attributes:
+      label: "Affected Economy (ISO3/M49) and/or Cell ID"
+      placeholder: "e.g., USA / CELL-D037-APNIC-DNSSEC-USA"
+    validations:
+      required: true
+  - type: input
+    id: custodian
+    attributes:
+      label: "Submitting Organization / Role"
+      placeholder: "e.g., National Statistical Office, Data Custodian, Civil Society Monitor"
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: "Description of Factual Discrepancy or Source Update"
+      placeholder: "State the currently recorded value/status and what the primary record shows."
+    validations:
+      required: true
+  - type: textarea
+    id: primary_url
+    attributes:
+      label: "Verifiable Primary Source URL / Publication Date / Snapshot Reference"
+      placeholder: "Direct public URL to official API, statistical table, or primary document."
+    validations:
+      required: true

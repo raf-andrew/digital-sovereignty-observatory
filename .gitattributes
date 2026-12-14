@@ -1,0 +1,10 @@
+# Preserve exact bytes on hashed snapshots, JSONL data, manifests, and scorecards across OSes
+data/** binary
+exports/** binary
+explorer/** binary
+scorecards/** -text
+*.json -text
+*.jsonl -text
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf

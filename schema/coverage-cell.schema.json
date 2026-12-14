@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digital-sovereignty-benchmark.org/schema/coverage-cell/v0.2.0.json",
+  "title": "Global Digital Sovereignty Coverage Cell",
+  "description": "Formal JSON Schema operationalizing outputs/coverage-frame-contract-2026-12-12.md. Enforces non-compensatory three-track separation, explicit missingness and privacy-suppression statuses, UN M49 statistical geography codes, OHCHR Structural-Process-Outcome classification, and threshold non-assumption.",
+  "type": "object",
+  "required": [
+    "cell_id",
+    "department_id",
+    "department",
+    "track",
+    "indicator_id",
+    "indicator_version",
+    "ohchr_tier",
+    "geography_m49",
+    "geography_iso3",
+    "geography_name",
+    "subnational_or_service_unit",
+    "target_group_or_subgroup",
+    "observation_period",
+    "source_date",
+    "unit",
+    "numerator",
+    "denominator",
+    "value",
+    "estimation_method",
+    "status",
+    "status_reason",
+    "uncertainty",
+    "nonresponse",
+    "comparability",
+    "suppression_reason",
+    "source_custodian",
+    "source_url",
+    "raw_snapshot_sha256",
+    "access_terms",
+    "refresh_cadence",
+    "cell_owner",
+    "reviewer",
+    "threshold_status",
+    "record_status"
+  ],
+  "properties": {
+    "cell_id": {
+      "type": "string",
+      "pattern": "^CELL-D[0-9]{3}-[A-Z0-9_-]+$"
+    },
+    "department_id": {
+      "type": "string",
+      "pattern": "^D[0-9]{3}$"
+    },
+    "department": {
+      "type": "string",
+      "minLength": 3
+    },
+    "track": {
+      "type": "string",
+      "enum": ["Individual", "Infrastructure", "Bridge"]
+    },
+    "indicator_id": {
+      "type": "string",
+      "pattern": "^IND-D[0-9]{3}-[A-Z0-9-]+$"
+    },
+    "indicator_version": {
+      "type": "string",
+      "minLength": 3
+    },
+    "ohchr_tier": {
+      "type": "string",
+      "enum": ["STRUCTURAL", "PROCESS", "OUTCOME"]
+    },
+    "geography_m49": {
+      "type": "string",
+      "pattern": "^[0-9]{3}$"
+    },
+    "geography_iso3": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "geography_name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "subnational_or_service_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_group_or_subgroup": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_period": {
+      "type": ["string", "null"]
+    },
+    "source_date": {
+      "type": ["string", "null"]
+    },
+    "unit": {
+      "type": ["string", "null"]
+    },
+    "numerator": {
+      "type": ["number", "string", "null"]
+    },
+    "denominator": {
+      "type": ["number", "string", "null"]
+    },
+    "value": {
+      "type": ["number", "null"]
+    },
+    "estimation_method": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "FRAME_NOT_DEFINED",
+        "NOT_COLLECTED",
+        "OBSERVED_LIMITED",
+        "OBSERVED_COMPARABLE",
+        "SUPPRESSED_FOR_PRIVACY",
+        "NOT_COMPARABLE",
+        "CONFLICTING_SOURCES",
+        "APPROVED_OUT_OF_SCOPE"
+      ]
+    },
+    "status_reason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "uncertainty": {
+      "type": ["string", "null"]
+    },
+    "nonresponse": {
+      "type": ["string", "null"]
+    },
+    "comparability": {
+      "type": ["string", "null"]
+    },
+    "suppression_reason": {
+      "type": ["string", "null"]
+    },
+    "source_custodian": {
+      "type": ["string", "null"]
+    },
+    "source_url": {
+      "type": ["string", "null"]
+    },
+    "raw_snapshot_sha256": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      ]
+    },
+    "access_terms": {
+      "type": ["string", "null"]
+    },
+    "refresh_cadence": {
+      "type": ["string", "null"]
+    },
+    "cell_owner": {
+      "type": "string",
+      "minLength": 3
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 3
+    },
+    "threshold_status": {
+      "type": "string",
+      "enum": ["NOT_PROPOSED", "PROPOSED_FOR_CONSULTATION", "APPROVED"]
+    },
+    "record_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT_PROTOTYPE_NOT_BASELINE",
+        "DRAFT_RESEARCH_ONLY",
+        "PILOT_ASSURED",
+        "RELEASED"
+      ]
+    },
+    "asset_class": { "type": ["string", "null"] },
+    "operator": { "type": ["string", "null"] },
+    "control_jurisdiction": { "type": ["string", "null"] },
+    "dependency": { "type": ["string", "null"] },
+    "service_function": { "type": ["string", "null"] },
+    "materiality_rationale": { "type": ["string", "null"] },
+    "affected_population_link": { "type": ["string", "null"] }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": ["FRAME_NOT_DEFINED", "NOT_COLLECTED", "SUPPRESSED_FOR_PRIVACY", "APPROVED_OUT_OF_SCOPE", "NOT_COMPARABLE"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": ["OBSERVED_COMPARABLE", "OBSERVED_LIMITED"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": { "type": "number" },
+          "unit": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "track": { "const": "Infrastructure" } }
+      },
+      "then": {
+        "required": ["asset_class", "operator", "control_jurisdiction", "dependency", "service_function", "materiality_rationale"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "track": { "const": "Bridge" } }
+      },
+      "then": {
+        "required": ["asset_class", "operator", "control_jurisdiction", "service_function", "affected_population_link"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "observatory_version": "0.2.0",
+  "generated_on": "2026-12-13",
+  "generated_at_utc": "2026-12-13T14:47:29Z",
+  "record_status": "DRAFT_PROTOTYPE_NOT_BASELINE",
+  "global_baseline_status": "NOT_ESTABLISHED",
+  "global_guarantee_flag": false,
+  "thresholds_status": "NOT_PROPOSED",
+  "departments_in_scope": [
+    "D001",
+    "D011",
+    "D012",
+    "D064",
+    "D065",
+    "D066",
+    "D037",
+    "D044",
+    "D047"
+  ],
+  "jurisdictions_in_scope": [
+    {
+      "iso3": "DEU",
+      "iso2": "DE",
+      "m49": "276",
+      "name": "Germany",
+      "region": "Europe (EU)",
+      "eu_data_act": true
+    },
+    {
+      "iso3": "EST",
+      "iso2": "EE",
+      "m49": "233",
+      "name": "Estonia",
+      "region": "Europe (EU)",
+      "eu_data_act": true
+    },
+    {
+      "iso3": "USA",
+      "iso2": "US",
+      "m49": "840",
+      "name": "United States",
+      "region": "North America",
+      "eu_data_act": false
+    },
+    {
+      "iso3": "JPN",
+      "iso2": "JP",
+      "m49": "392",
+      "name": "Japan",
+      "region": "East Asia",
+      "eu_data_act": false
+    },
+    {
+      "iso3": "BRA",
+      "iso2": "BR",
+      "m49": "076",
+      "name": "Brazil",
+      "region": "South America",
+      "eu_data_act": false
+    },
+    {
+      "iso3": "CHL",
+      "iso2": "CL",
+      "m49": "152",
+      "name": "Chile",
+      "region": "South America",
+      "eu_data_act": false
+    },
+    {
+      "iso3": "IND",
+      "iso2": "IN",
+      "m49": "356",
+      "name": "India",
+      "region": "South Asia",
+      "eu_data_act": false
+    },
+    {
+      "iso3": "IDN",
+      "iso2": "ID",
+      "m49": "360",
+      "name": "Indonesia",
+      "region": "Southeast Asia",
+      "eu_data_act": false
+    },
+    {
+      "iso3": "KEN",
+      "iso2": "KE",
+      "m49": "404",
+      "name": "Kenya",
+      "region": "East Africa",
+      "eu_data_act": false
+    },
+    {
+      "iso3": "ZAF",
+      "iso2": "ZA",
+      "m49": "710",
+      "name": "South Africa",
+      "region": "Southern Africa",
+      "eu_data_act": false
+    }
+  ],
+  "oss_assets_in_scope": [
+    "github.com/openssl/openssl",
+    "github.com/systemd/systemd",
+    "github.com/kubernetes/kubernetes",
+    "github.com/curl/curl",
+    "github.com/python/cpython",
+    "github.com/envoyproxy/envoy"
+  ],
+  "pipeline_script": {
+    "file": "src/ingest_observatory_v02.py",
+    "sha256": "bc1aac3f4ad02fa048617bc640ae01f39657c31981a8c49138fd571345e9fec1"
+  },
+  "outputs": {
+    "coverage_cells_jsonl": {
+      "file": "data/vertical-slice-v0.2-coverage-cells-2026-12-13.jsonl",
+      "sha256": "1311210bb1749535167b4ac1f0b5e5aa85ee5774e05ede955a3b54c4bf4a1998",
+      "cell_count": 213,
+      "status_counts": {
+        "OBSERVED_LIMITED": 68,
+        "NOT_COLLECTED": 75,
+        "OBSERVED_COMPARABLE": 50,
+        "FRAME_NOT_DEFINED": 20
+      }
+    },
+    "scorecards_md": {
+      "file": "scorecards/vertical-slice-v0.2-scorecards-and-missingness-map-2026-12-13.md",
+      "sha256": "0a8f13993d9ff04811a3b7fe058e653ccb777a928b35b622a6a5475902c56ecd"
+    }
+  },
+  "raw_api_snapshots": [
+    {
+      "tag": "wb_it_net_user",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/IT.NET.USER.ZS?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 23452,
+      "sha256": "58931bb79dc958a410993bc3e1148bd9824248e1a70624b55eadc0e0541b8967",
+      "file": "data/raw_api_snapshots/wb_it_net_user.json",
+      "error": null
+    },
+    {
+      "tag": "wb_it_net_bbnd",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/IT.NET.BBND.P2?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 23709,
+      "sha256": "17da79d601fb6f2de413938200aa78c4bd8698bea544cfac297f51bca35c1952",
+      "file": "data/raw_api_snapshots/wb_it_net_bbnd.json",
+      "error": null
+    },
+    {
+      "tag": "wb_it_cel_sets",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/IT.CEL.SETS.P2?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 23706,
+      "sha256": "fd12654f4d855feed51816f7872d455426ffaf9cab02aa65f16bf1e1f4d26e57",
+      "file": "data/raw_api_snapshots/wb_it_cel_sets.json",
+      "error": null
+    },
+    {
+      "tag": "wb_ny_gnp_pcap",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/NY.GNP.PCAP.CD?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 22184,
+      "sha256": "138b1e63df85eab38bc57bded9cd58e76c5b3b2721d0dc42ec11e1611772a0ac",
+      "file": "data/raw_api_snapshots/wb_ny_gnp_pcap.json",
+      "error": null
+    },
+    {
+      "tag": "wb_si_dst_frst20",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/SI.DST.FRST.20?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 20973,
+      "sha256": "e6bbb4cb739b8703f026f8afed7ded043f83207d9c4cce750f939b5f859ef82f",
+      "file": "data/raw_api_snapshots/wb_si_dst_frst20.json",
+      "error": null
+    },
+    {
+      "tag": "wb_si_pov_gini",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/SI.POV.GINI?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 18623,
+      "sha256": "813d7b48e576832c45d788596f6c57b3ba4abba24104d7dfb6a6fed449e86930",
+      "file": "data/raw_api_snapshots/wb_si_pov_gini.json",
+      "error": null
+    },
+    {
+      "tag": "wb_spi_ovrl",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/IQ.SPI.OVRL?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 22953,
+      "sha256": "a446f4fbb342a3aa0ea347626eba446572b61c8b3c071856593c485e5c0f8a9a",
+      "file": "data/raw_api_snapshots/wb_spi_ovrl.json",
+      "error": null
+    },
+    {
+      "tag": "wb_spi_pil2",
+      "url": "https://api.worldbank.org/v2/country/DEU;EST;USA;JPN;BRA;CHL;IND;IDN;KEN;ZAF/indicator/IQ.SPI.PIL2?format=json&mrv=10&per_page=200",
+      "http_status": 200,
+      "bytes": 24232,
+      "sha256": "fd674ade393541a8116d6ca19300efb25433b8c09b2e9f7525d567f4c90b8396",
+      "file": "data/raw_api_snapshots/wb_spi_pil2.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_DE",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=DE&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 272,
+      "sha256": "3c7665c4e34ff9320073689e62259955dd9a7486e4e964cd40288f4f60eeb1d7",
+      "file": "data/raw_api_snapshots/ooni_webconn_DE.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_EE",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=EE&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 266,
+      "sha256": "7ca7a1c8e8682ec6357779f5d42fcf35437957c978d0f6af2b0a32b0f7b4de94",
+      "file": "data/raw_api_snapshots/ooni_webconn_EE.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_US",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=US&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 275,
+      "sha256": "f2ccfaec3e78cdcefe7c9b02e777e7c17890d4e4573f2e07f6a064e3a759357c",
+      "file": "data/raw_api_snapshots/ooni_webconn_US.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_JP",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=JP&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 267,
+      "sha256": "69db9307f1a4573d6d35223ed9d9329dda077947bbbfa91972edf1a4d689959e",
+      "file": "data/raw_api_snapshots/ooni_webconn_JP.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_BR",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=BR&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 272,
+      "sha256": "a8a2bea95f18eebbf9894ef4a87236758eaccdf3b1dd4df7268bdace80f9239d",
+      "file": "data/raw_api_snapshots/ooni_webconn_BR.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_CL",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=CL&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 262,
+      "sha256": "4dbfe3ee439b9692098b7f67d9716bf3016c198a8baa83d313aad0c4c68c64a7",
+      "file": "data/raw_api_snapshots/ooni_webconn_CL.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_IN",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=IN&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 272,
+      "sha256": "065f5908dee110164340b51937e303787ad81bb0125b499b50570a492aa6d4bf",
+      "file": "data/raw_api_snapshots/ooni_webconn_IN.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_ID",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=ID&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 272,
+      "sha256": "d839168d4d54291bcbfd7c644dd97780211017631c5f0a16da66775d5c25fff2",
+      "file": "data/raw_api_snapshots/ooni_webconn_ID.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_KE",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=KE&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 267,
+      "sha256": "5b066081e09660c182a61708cc8350928711a473c820c90549e6daac54e0ef6d",
+      "file": "data/raw_api_snapshots/ooni_webconn_KE.json",
+      "error": null
+    },
+    {
+      "tag": "ooni_webconn_ZA",
+      "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=ZA&test_name=web_connectivity&since=2026-09-01&until=2026-12-01",
+      "http_status": 200,
+      "bytes": 264,
+      "sha256": "ee3be2a4b3c8681cf7a6827314773fc2f5a84480ce9d31d630d70e008aedd2cb",
+      "file": "data/raw_api_snapshots/ooni_webconn_ZA.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_DE",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=DE",
+      "http_status": 200,
+      "bytes": 277661,
+      "sha256": "79ffef6c3ab2e78b3f829b510c9b40ecd5e17b1f997de02e5d4998996401f798",
+      "file": "data/raw_api_snapshots/ripestat_routing_DE.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_EE",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=EE",
+      "http_status": 200,
+      "bytes": 270832,
+      "sha256": "be2878d277795c2ac20478a5bb030ef7f84ce823aa5d564d47984546f4aa0392",
+      "file": "data/raw_api_snapshots/ripestat_routing_EE.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_US",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=US",
+      "http_status": 200,
+      "bytes": 283035,
+      "sha256": "d6f3484462cccdef89fe2b1ce6c1d47ebf477fa831fd76fd1ef98976a95eaa7b",
+      "file": "data/raw_api_snapshots/ripestat_routing_US.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_JP",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=JP",
+      "http_status": 200,
+      "bytes": 274699,
+      "sha256": "d0c432bf272f6d182a677f38e494264ed69e771bc5692b431a9696253b9a36b8",
+      "file": "data/raw_api_snapshots/ripestat_routing_JP.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_BR",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=BR",
+      "http_status": 200,
+      "bytes": 277688,
+      "sha256": "c1455a830b2ca9fe0383ea37f8b89e8a1009236edc5fe2756517031a783d9e3f",
+      "file": "data/raw_api_snapshots/ripestat_routing_BR.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_CL",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=CL",
+      "http_status": 200,
+      "bytes": 273314,
+      "sha256": "03cabe79501c9742fccd8c5a4239eafc4be7c93fcbfee84a279b16426aed00aa",
+      "file": "data/raw_api_snapshots/ripestat_routing_CL.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_IN",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=IN",
+      "http_status": 200,
+      "bytes": 276879,
+      "sha256": "0046c3235e8a372712e2e795eee91ed801fed7de68a59a0310acebb3e67e8167",
+      "file": "data/raw_api_snapshots/ripestat_routing_IN.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_ID",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=ID",
+      "http_status": 200,
+      "bytes": 275818,
+      "sha256": "d414f8421c9e50b00c2b21f4d43e77458edfdde3ffcadccc6963c8100baa6c13",
+      "file": "data/raw_api_snapshots/ripestat_routing_ID.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_KE",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=KE",
+      "http_status": 200,
+      "bytes": 271170,
+      "sha256": "e55b53ca8e7fb3dde614f0836c8fd402a68eb5dd1bbe4573371cb90aed04d137",
+      "file": "data/raw_api_snapshots/ripestat_routing_KE.json",
+      "error": null
+    },
+    {
+      "tag": "ripestat_routing_ZA",
+      "url": "https://stat.ripe.net/data/country-routing-stats/data.json?resource=ZA",
+      "http_status": 200,
+      "bytes": 273510,
+      "sha256": "a50b922504b0daf4b617fd0448b497ee5f3be831c6abbac177cb354e1ff53308",
+      "file": "data/raw_api_snapshots/ripestat_routing_ZA.json",
+      "error": null
+    },
+    {
+      "tag": "rovista_global_asns",
+      "url": "https://api.rovista.netsecurelab.org/rovista/api/overview?offset=0&count=40000",
+      "http_status": 200,
+      "bytes": 6378720,
+      "sha256": "faba9eee784bcc658da83526e034df9dcbedad4123906be8813fd24de7bdd5df",
+      "file": "data/raw_api_snapshots/rovista_global_asns.json",
+      "error": null
+    },
+    {
+      "tag": "apnic_dnssec_global",
+      "url": "https://stats.labs.apnic.net/dnssec/XA",
+      "http_status": 200,
+      "bytes": 537857,
+      "sha256": "053686e3b01c4e1954d3fa6e3faa10c85eba32293751971bd58f385ded098156",
+      "file": "data/raw_api_snapshots/apnic_dnssec_global.html",
+      "error": null
+    },
+    {
+      "tag": "openssf_openssl",
+      "url": "https://api.securityscorecards.dev/projects/github.com/openssl/openssl",
+      "http_status": 200,
+      "bytes": 7735,
+      "sha256": "ba2a91b113ed347b9d2fd8f9ab0a090646be96a150ccd5a3d8d5ba450005e8c6",
+      "file": "data/raw_api_snapshots/openssf_openssl.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_systemd",
+      "url": "https://api.securityscorecards.dev/projects/github.com/systemd/systemd",
+      "http_status": 200,
+      "bytes": 17578,
+      "sha256": "206c2974f5c56520a9d6674fc97ca40cac8ba34411e2d3996d50bdb8ab9e3973",
+      "file": "data/raw_api_snapshots/openssf_systemd.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_kubernetes",
+      "url": "https://api.securityscorecards.dev/projects/github.com/kubernetes/kubernetes",
+      "http_status": 200,
+      "bytes": 16722,
+      "sha256": "1ad6eefd3dfbb3b374b560edf0030a6181ec5727f128b2730d2e12f889616945",
+      "file": "data/raw_api_snapshots/openssf_kubernetes.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_curl",
+      "url": "https://api.securityscorecards.dev/projects/github.com/curl/curl",
+      "http_status": 200,
+      "bytes": 10462,
+      "sha256": "dba92b09757f24082e0baa92e761b762897439867238ed7be13ab10a3aa33aa9",
+      "file": "data/raw_api_snapshots/openssf_curl.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_cpython",
+      "url": "https://api.securityscorecards.dev/projects/github.com/python/cpython",
+      "http_status": 200,
+      "bytes": 25449,
+      "sha256": "413f3574f9be12def2927e2fd3367a59dc0d856901d2c6ec7546c7dbc48b7591",
+      "file": "data/raw_api_snapshots/openssf_cpython.json",
+      "error": null
+    },
+    {
+      "tag": "openssf_envoy",
+      "url": "https://api.securityscorecards.dev/projects/github.com/envoyproxy/envoy",
+      "http_status": 200,
+      "bytes": 44617,
+      "sha256": "db2a096d368ab130bdcb4e024951bf32e16274b9a210f982f0a492f83802f90e",
+      "file": "data/raw_api_snapshots/openssf_envoy.json",
+      "error": null
+    },
+    {
+      "tag": "debian_reproducible_stats",
+      "url": "https://tests.reproducible-builds.org/debian/reproducible.html",
+      "http_status": 200,
+      "bytes": 59185,
+      "sha256": "18ee47d43c4c91476f8eb8ade72cab2745ec3c410541080241233be062867514",
+      "file": "data/raw_api_snapshots/debian_reproducible_stats.html",
+      "error": null
+    },
+    {
+      "tag": "ckan_deu",
+      "url": "https://www.govdata.de/ckan/api/3/action/package_search?rows=0",
+      "http_status": 200,
+      "bytes": 220,
+      "sha256": "57da7a5c6060fec1f536d92c928bb27950304357d62895162058cfc425441f65",
+      "file": "data/raw_api_snapshots/ckan_deu.json",
+      "error": null
+    },
+    {
+      "tag": "ckan_est",
+      "url": "https://andmed.eesti.ee/api/datasets?page=1&limit=1",
+      "http_status": 200,
+      "bytes": 445,
+      "sha256": "10a89dea2ba0212752bace5737e189d8eb4bc3d7ce9f83386e9d7261130c42e2",
+      "file": "data/raw_api_snapshots/ckan_est.json",
+      "error": null
+    },
+    {
+      "tag": "ckan_chl",
+      "url": "https://datos.gob.cl/api/3/action/package_search?rows=0",
+      "http_status": 200,
+      "bytes": 215,
+      "sha256": "fc377a50b7ae52c6b9c09c79bacf86b8151dcadf118cf6f3f1398ad338dd09ad",
+      "file": "data/raw_api_snapshots/ckan_chl.json",
+      "error": null
+    }
+  ]
+}
