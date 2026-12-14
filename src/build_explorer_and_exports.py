@@ -228,159 +228,235 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Global Digital Sovereignty Observatory v0.6.0 — Offline Explorer</title>
+<title>Global Digital Sovereignty Observatory v0.7.3 — Accessible Offline Explorer</title>
 <style>
   :root {{
-    --bg: #0f172a; --panel: #1e293b; --panel2: #263449; --border: #334155;
-    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+    --bg: #0f172a; --panel: #1e293b; --panel2: #263449; --border: #475569;
+    --text: #f1f5f9; --muted: #cbd5e1; --accent: #38bdf8; --focus: #facc15;
     --ind: #a78bfa; --inf: #34d399; --bri: #fbbf24;
   }}
   * {{ box-sizing: border-box; }}
-  body {{ margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }}
+  body {{ margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }}
+  .skip-link {{ position: absolute; left: -9999px; top: 8px; background: var(--focus); color: #0f172a; padding: 10px 16px; border-radius: 6px; font-weight: 700; z-index: 1000; text-decoration: none; }}
+  .skip-link:focus {{ left: 12px; }}
+  .sr-only {{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }}
+  a {{ color: #7dd3fc; }}
+  a:hover {{ color: #bae6fd; }}
+  :focus-visible {{ outline: 3px solid var(--focus); outline-offset: 2px; }}
   header {{ background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-bottom: 1px solid var(--border); padding: 18px 24px; }}
   h1 {{ margin: 0 0 6px; font-size: 1.35rem; }}
-  .guardrail {{ background: #3b1d1d; border: 1px solid #ef4444; color: #fecaca; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; margin-top: 8px; }}
+  .header-links {{ display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 0.88rem; }}
+  .header-links a {{ display: inline-block; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); text-decoration: none; font-weight: 600; }}
+  .guardrail {{ background: #450a0a; border: 1px solid #f87171; color: #fee2e2; padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; margin-top: 10px; }}
   .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 14px; }}
   .kpi {{ background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }}
-  .kpi .lbl {{ font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
-  .kpi .val {{ font-size: 1.2rem; font-weight: 700; margin-top: 2px; color: var(--accent); }}
-  nav {{ display: flex; gap: 8px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: wrap; }}
-  nav button {{ background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }}
-  nav button.active {{ background: var(--accent); color: #0f172a; border-color: var(--accent); }}
+  .kpi .lbl {{ font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
+  .kpi .val {{ font-size: 1.18rem; font-weight: 700; margin-top: 2px; color: var(--accent); }}
+  nav.tablist {{ display: flex; gap: 8px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: wrap; }}
+  nav.tablist button {{ background: transparent; color: var(--text); border: 1px solid var(--border); padding: 10px 14px; min-height: 40px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }}
+  nav.tablist button[aria-selected="true"] {{ background: var(--accent); color: #0f172a; border-color: var(--accent); }}
   main {{ padding: 20px 24px; max-width: 1440px; margin: 0 auto; }}
   .tab {{ display: none; }}
   .tab.active {{ display: block; }}
   .controls {{ display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }}
-  input, select {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; }}
-  .tracks {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }}
+  .controls label {{ font-size: 0.86rem; font-weight: 600; color: var(--muted); }}
+  input, select {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; min-height: 40px; border-radius: 6px; font-size: 0.9rem; }}
+  .live-status {{ font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }}
+  .tracks {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }}
   .track-card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }}
-  .track-card h3 {{ margin: 0 0 10px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }}
+  .track-card h2 {{ margin: 0 0 10px; font-size: 1.02rem; display: flex; justify-content: space-between; align-items: center; }}
   .t-Individual {{ border-top: 4px solid var(--ind); }}
   .t-Infrastructure {{ border-top: 4px solid var(--inf); }}
   .t-Bridge {{ border-top: 4px solid var(--bri); }}
-  .cell-row {{ background: var(--panel2); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 0.85rem; }}
+  .cell-row {{ background: var(--panel2); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 0.86rem; }}
   .cell-top {{ display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }}
-  .cell-val {{ font-family: ui-monospace, Consolas, monospace; color: var(--accent); }}
-  .cell-meta {{ font-size: 0.76rem; color: var(--muted); margin-top: 3px; }}
-  .badge {{ display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }}
-  .b-OBSERVED_COMPARABLE {{ background: #14532d; color: #86efac; }}
-  .b-OBSERVED_LIMITED {{ background: #78350f; color: #fde68a; }}
-  .b-NOT_COLLECTED, .b-FRAME_NOT_DEFINED {{ background: #7f1d1d; color: #fecaca; }}
-  .b-NOT_COMPARABLE, .b-APPROVED_OUT_OF_SCOPE {{ background: #334155; color: #cbd5e1; }}
-  .b-TIER_1_OPEN_API_READY {{ background: #14532d; color: #86efac; }}
-  .b-TIER_2_STRUCTURAL_OR_BULK_PORTAL {{ background: #1e3a8a; color: #bfdbfe; }}
-  .b-TIER_3_PARTNER_FIELD_OR_AUDIT_ONLY {{ background: #7f1d1d; color: #fecaca; }}
-  table {{ width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 8px; overflow: hidden; font-size: 0.84rem; }}
+  .cell-val {{ font-family: ui-monospace, Consolas, monospace; color: #7dd3fc; }}
+  .cell-meta {{ font-size: 0.79rem; color: var(--muted); margin-top: 3px; }}
+  .badge {{ display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }}
+  .b-OBSERVED_COMPARABLE {{ background: #14532d; color: #bbf7d0; }}
+  .b-OBSERVED_LIMITED {{ background: #78350f; color: #fef08a; }}
+  .b-NOT_COLLECTED, .b-FRAME_NOT_DEFINED {{ background: #7f1d1d; color: #fee2e2; }}
+  .b-NOT_COMPARABLE, .b-APPROVED_OUT_OF_SCOPE {{ background: #334155; color: #f1f5f9; }}
+  .b-TIER_1_OPEN_API_READY {{ background: #14532d; color: #bbf7d0; }}
+  .b-TIER_2_STRUCTURAL_OR_BULK_PORTAL {{ background: #1e3a8a; color: #dbeafe; }}
+  .b-TIER_3_PARTNER_FIELD_OR_AUDIT_ONLY {{ background: #7f1d1d; color: #fee2e2; }}
+  .table-wrap {{ width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }}
+  table {{ width: 100%; border-collapse: collapse; background: var(--panel); font-size: 0.85rem; }}
   th, td {{ text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }}
-  th {{ background: #0f172a; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; position: sticky; top: 0; }}
+  th {{ background: #0f172a; color: var(--text); font-size: 0.76rem; text-transform: uppercase; position: sticky; top: 0; }}
   tr:hover td {{ background: var(--panel2); }}
-  .clickable {{ cursor: pointer; color: var(--accent); text-decoration: underline; }}
+  .link-btn {{ background: transparent; border: none; padding: 4px 2px; min-height: 32px; color: #7dd3fc; text-decoration: underline; cursor: pointer; font: inherit; font-weight: 600; text-align: left; }}
+  .link-btn:hover {{ color: #bae6fd; }}
   .bar-bg {{ width: 90px; height: 8px; background: #0f172a; border-radius: 4px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }}
   .bar-fg {{ height: 100%; background: var(--accent); }}
+  footer {{ padding: 18px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; margin-top: 28px; }}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
-  <h1>Global Digital Sovereignty Observatory &amp; Frame Standard (<code>v0.6.0</code> — Tier 2 Structural Global Edition)</h1>
-  <div style="font-size:0.86rem;color:var(--muted);">
-    Accountable Program Owner: Andrew Wolf &middot; Self-Contained Offline Explorer (Zero External Network Requests) &middot; Generated 2026-12-13
+  <h1>Global Digital Sovereignty Observatory &amp; Frame Standard (<code>v0.7.3</code>)</h1>
+  <div style="font-size:0.88rem;color:var(--muted);">
+    Accountable Program Owner: Andrew Wolf &middot; Self-Contained Offline Explorer (Zero External Network Requests / Zero CDNs) &middot; WCAG 2.2 AA Hardened
   </div>
-  <div class="guardrail">
+  <div class="header-links" role="navigation" aria-label="Project and consultation links">
+    <a href="https://github.com/raf-andrew/digital-sovereignty-observatory/issues/1">30-Day Public RFC Consultation (Issue #1)</a>
+    <a href="https://github.com/raf-andrew/digital-sovereignty-observatory">GitHub Repository (Apache-2.0 / CC-BY-4.0)</a>
+    <a href="https://github.com/raf-andrew/digital-sovereignty-observatory/blob/main/paper/global-missingness-map-of-digital-sovereignty-working-paper-v0.6.0-2026-12-13.md">Flagship Working Paper</a>
+    <a href="https://github.com/raf-andrew/digital-sovereignty-observatory/blob/main/governance/d099-independent-assurance-charter-v0.1.0.md">D099 Assurance Charter</a>
+  </div>
+  <div class="guardrail" role="note" aria-label="Governance guardrail notice">
     <strong>GOVERNANCE GUARDRAIL:</strong> Record Status: <code>DRAFT_PROTOTYPE_NOT_BASELINE</code> &middot; Global Baseline: <code>NOT_ESTABLISHED</code> &middot; Global Guarantee: <code>false</code> &middot; Thresholds: <code>NOT_PROPOSED</code> &middot; <strong>Non-Compensatory Rule:</strong> Individual, Infrastructure, and Bridge tracks are strictly separated with <strong>NO cross-track composite average</strong>. Missing, unframed, and out-of-scope cells remain <code>null</code>.
   </div>
-  <div class="kpis" id="kpis"></div>
+  <div class="kpis" id="kpis" aria-label="Observatory summary statistics"></div>
 </header>
-<nav>
-  <button class="active" onclick="showTab('country', this)">1. Country Inspector (217)</button>
-  <button onclick="showTab('matrix', this)">2. Indicators &amp; Missingness</button>
-  <button onclick="showTab('economies', this)">3. 217-Economy Table</button>
-  <button onclick="showTab('global', this)">4. Global Registries &amp; OSS</button>
-  <button onclick="showTab('depts100', this)">5. 100-Department Matrix</button>
+<nav class="tablist" role="tablist" aria-label="Observatory Views">
+  <button type="button" role="tab" id="tabbtn-country" aria-selected="true" aria-controls="tab-country" tabindex="0" onclick="showTab('country')">1. Country Inspector (217)</button>
+  <button type="button" role="tab" id="tabbtn-matrix" aria-selected="false" aria-controls="tab-matrix" tabindex="-1" onclick="showTab('matrix')">2. Indicators &amp; Missingness</button>
+  <button type="button" role="tab" id="tabbtn-economies" aria-selected="false" aria-controls="tab-economies" tabindex="-1" onclick="showTab('economies')">3. 217-Economy Table</button>
+  <button type="button" role="tab" id="tabbtn-global" aria-selected="false" aria-controls="tab-global" tabindex="-1" onclick="showTab('global')">4. Global Registries &amp; OSS</button>
+  <button type="button" role="tab" id="tabbtn-depts100" aria-selected="false" aria-controls="tab-depts100" tabindex="-1" onclick="showTab('depts100')">5. 100-Department Matrix</button>
 </nav>
-<main>
-  <section id="tab-country" class="tab active">
+<main id="main-content" tabindex="-1">
+  <section id="tab-country" class="tab active" role="tabpanel" aria-labelledby="tabbtn-country">
     <div class="controls">
       <label for="ecoSearch">Search Economy:</label>
-      <input id="ecoSearch" type="text" placeholder="Type name or ISO3 (e.g. USA, DEU, KOR, CHN)..." oninput="filterEcoSelect()">
-      <select id="ecoSelect" onchange="renderCountry(this.value)"></select>
-      <span id="ecoHeaderInfo" style="color:var(--muted);font-size:0.88rem;"></span>
+      <input id="ecoSearch" type="text" placeholder="Name or ISO3 (e.g. USA, DEU, KOR, CHN)..." oninput="filterEcoSelect()">
+      <label for="ecoSelect">Select Economy:</label>
+      <select id="ecoSelect" onchange="renderCountry(this.value, true)"></select>
     </div>
+    <div id="ecoHeaderInfo" class="live-status" aria-live="polite"></div>
     <div class="tracks" id="countryTracks"></div>
   </section>
 
-  <section id="tab-matrix" class="tab">
+  <section id="tab-matrix" class="tab" role="tabpanel" aria-labelledby="tabbtn-matrix" hidden>
     <div class="controls">
+      <label for="indTrackFilter">Track:</label>
       <select id="indTrackFilter" onchange="renderIndicators()">
         <option value="ALL">All Tracks</option>
         <option value="Individual">Individual</option>
         <option value="Infrastructure">Infrastructure</option>
         <option value="Bridge">Bridge</option>
       </select>
+      <label for="indSearch">Filter Indicators:</label>
       <input id="indSearch" type="text" placeholder="Filter by dept or indicator..." oninput="renderIndicators()">
     </div>
-    <table>
-      <thead><tr><th>Dept</th><th>Track</th><th>Release</th><th>Indicator ID</th><th>Custodian</th><th>Observed / Eligible</th><th>Coverage</th></tr></thead>
-      <tbody id="indBody"></tbody>
-    </table>
+    <div id="indStatus" class="live-status" aria-live="polite"></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Indicators and missingness table">
+      <table>
+        <caption class="sr-only">Global Observatory indicators, custodians, and coverage rates across 217 UN M49 economies</caption>
+        <thead><tr><th scope="col">Dept</th><th scope="col">Track</th><th scope="col">Release</th><th scope="col">Indicator ID</th><th scope="col">Custodian</th><th scope="col">Observed / Eligible</th><th scope="col">Coverage</th></tr></thead>
+        <tbody id="indBody"></tbody>
+      </table>
+    </div>
   </section>
 
-  <section id="tab-economies" class="tab">
+  <section id="tab-economies" class="tab" role="tabpanel" aria-labelledby="tabbtn-economies" hidden>
     <div class="controls">
-      <input id="tblSearch" type="text" placeholder="Filter economy or region..." oninput="renderEconomyTable()">
+      <label for="tblSearch">Filter Economy:</label>
+      <input id="tblSearch" type="text" placeholder="Economy name, ISO3, or region..." oninput="renderEconomyTable()">
+      <label for="regFilter">Region:</label>
       <select id="regFilter" onchange="renderEconomyTable()"><option value="ALL">All Regions</option></select>
     </div>
-    <table>
-      <thead><tr><th>ISO3</th><th>Economy</th><th>Region</th><th>Income Group</th><th>Individual (Obs/Mis)</th><th>Infrastructure (Obs/Mis)</th><th>Bridge (Obs/Mis/OOS)</th><th>Release Status</th></tr></thead>
-      <tbody id="ecoTableBody"></tbody>
-    </table>
+    <div id="ecoTableStatus" class="live-status" aria-live="polite"></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="217-economy coverage summary table">
+      <table>
+        <caption class="sr-only">Non-compensatory per-track observation and missingness counts across all 217 UN M49 economies</caption>
+        <thead><tr><th scope="col">ISO3</th><th scope="col">Economy</th><th scope="col">Region</th><th scope="col">Income Group</th><th scope="col">Individual (Obs/Mis)</th><th scope="col">Infrastructure (Obs/Mis)</th><th scope="col">Bridge (Obs/Mis/OOS)</th><th scope="col">Release Status</th></tr></thead>
+        <tbody id="ecoTableBody"></tbody>
+      </table>
+    </div>
   </section>
 
-  <section id="tab-global" class="tab">
-    <p style="color:var(--muted);font-size:0.9rem;">Transnational registries, satellite orbital catalogs, submarine cable systems, AI model &amp; incident registries, DPGA Digital Public Goods, and OpenSSF / Debian software supply-chain telemetry.</p>
+  <section id="tab-global" class="tab" role="tabpanel" aria-labelledby="tabbtn-global" hidden>
+    <p class="live-status">Transnational registries, satellite orbital catalogs, submarine cable systems, AI model &amp; incident registries, DPGA Digital Public Goods, and OpenSSF / Debian software supply-chain telemetry.</p>
     <div id="globalGrid" class="tracks"></div>
   </section>
 
-  <section id="tab-depts100" class="tab">
+  <section id="tab-depts100" class="tab" role="tabpanel" aria-labelledby="tabbtn-depts100" hidden>
     <div class="controls">
+      <label for="d100Track">Track:</label>
       <select id="d100Track" onchange="renderDepts100()">
         <option value="ALL">All Tracks (100)</option>
         <option value="Individual">Individual (20)</option>
         <option value="Infrastructure">Infrastructure (10)</option>
         <option value="Bridge">Bridge (70)</option>
       </select>
+      <label for="d100Tier">Tier:</label>
       <select id="d100Tier" onchange="renderDepts100()">
         <option value="ALL">All Observability Tiers</option>
         <option value="TIER_1_OPEN_API_READY">Tier 1 Open-API Ready (26)</option>
         <option value="TIER_2_STRUCTURAL_OR_BULK_PORTAL">Tier 2 Structural / Bulk Portal (28)</option>
         <option value="TIER_3_PARTNER_FIELD_OR_AUDIT_ONLY">Tier 3 Partner / Field Audit Only (46)</option>
       </select>
+      <label for="d100Live">Status:</label>
       <select id="d100Live" onchange="renderDepts100()">
         <option value="ALL">All Statuses</option>
-        <option value="LIVE">Live in Observatory v0.6.0 (42)</option>
+        <option value="LIVE">Live in Observatory (42)</option>
         <option value="OPEN">Not Yet Live (58)</option>
       </select>
+      <label for="d100Search">Search:</label>
       <input id="d100Search" type="text" placeholder="Search department or human gate..." oninput="renderDepts100()">
     </div>
-    <table>
-      <thead><tr><th>Dept</th><th>Track</th><th>Department</th><th>Observability Tier</th><th>v0.6 Live</th><th>C3 Sources (V/E/NV)</th><th>Irreducible Human / Partner Gate</th></tr></thead>
-      <tbody id="d100Body"></tbody>
-    </table>
+    <div id="d100Status" class="live-status" aria-live="polite"></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="100-department observability matrix">
+      <table>
+        <caption class="sr-only">Complete 100-department observability classification and irreducible human or partner gates</caption>
+        <thead><tr><th scope="col">Dept</th><th scope="col">Track</th><th scope="col">Department</th><th scope="col">Observability Tier</th><th scope="col">Live</th><th scope="col">C3 Sources (V/E/NV)</th><th scope="col">Irreducible Human / Partner Gate</th></tr></thead>
+        <tbody id="d100Body"></tbody>
+      </table>
+    </div>
   </section>
 </main>
+<footer>
+  Global Digital Sovereignty Observatory &amp; Frame Standard &middot; Code &amp; Schema: Apache-2.0 &middot; Docs &amp; Derived Metadata: CC-BY-4.0 &middot; Non-Compensatory: No Cross-Track Composite Average.
+</footer>
 <script>
 const DATA = {payload_json};
+const TAB_IDS = ["country", "matrix", "economies", "global", "depts100"];
 
 function esc(s) {{
   if (s === null || s === undefined) return "";
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }}
 
-function showTab(id, btn) {{
-  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  if (btn) btn.classList.add('active');
+function showTab(id, updateHash) {{
+  if (!TAB_IDS.includes(id)) return;
+  TAB_IDS.forEach(tid => {{
+    const panel = document.getElementById("tab-" + tid);
+    const btn = document.getElementById("tabbtn-" + tid);
+    const active = (tid === id);
+    panel.classList.toggle("active", active);
+    panel.hidden = !active;
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+    btn.tabIndex = active ? 0 : -1;
+  }});
+  if (updateHash !== false) {{
+    if (id === "country") {{
+      const cur = document.getElementById("ecoSelect").value;
+      if (cur) history.replaceState(null, "", "#country=" + cur);
+    }} else {{
+      history.replaceState(null, "", "#tab=" + id);
+    }}
+  }}
 }}
+
+// WAI-ARIA keyboard arrow/Home/End navigation across tabs
+document.querySelector('nav[role="tablist"]').addEventListener("keydown", function(e) {{
+  const tabs = Array.from(this.querySelectorAll('[role="tab"]'));
+  const idx = tabs.indexOf(document.activeElement);
+  if (idx < 0) return;
+  let next = idx;
+  if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+  else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = tabs.length - 1;
+  else return;
+  e.preventDefault();
+  const targetId = TAB_IDS[next];
+  showTab(targetId);
+  tabs[next].focus();
+}});
 
 function initKPIs() {{
   const m = DATA.meta;
@@ -407,21 +483,24 @@ function filterEcoSelect() {{
   const filtered = DATA.economies.filter(e => e.iso3.toLowerCase().includes(q) || e.name.toLowerCase().includes(q));
   sel.innerHTML = filtered.map(e => `<option value="${{e.iso3}}">${{esc(e.name)}} (${{e.iso3}})</option>`).join("");
   if (filtered.some(e => e.iso3 === cur)) sel.value = cur;
-  if (sel.value) renderCountry(sel.value);
+  if (sel.value) renderCountry(sel.value, false);
+  else document.getElementById("ecoHeaderInfo").textContent = "No matching economies found.";
 }}
 
 function inspectEconomy(iso3) {{
   document.getElementById("ecoSearch").value = "";
   filterEcoSelect();
   document.getElementById("ecoSelect").value = iso3;
-  renderCountry(iso3);
-  showTab("country", document.querySelector("nav button"));
+  renderCountry(iso3, true);
+  showTab("country", true);
+  document.getElementById("ecoSelect").focus();
 }}
 
-function renderCountry(iso3) {{
+function renderCountry(iso3, updateHash) {{
   const eco = DATA.economies.find(e => e.iso3 === iso3);
   if (!eco) return;
-  document.getElementById("ecoHeaderInfo").textContent = `${{eco.region}} · ${{eco.income}} · Release Status: INSUFFICIENT COVERAGE / NOT ASSESSED`;
+  if (updateHash) history.replaceState(null, "", "#country=" + iso3);
+  document.getElementById("ecoHeaderInfo").textContent = `${{eco.name}} (${{eco.iso3}}) · ${{eco.region}} · ${{eco.income}} · Release Status: INSUFFICIENT COVERAGE / NOT ASSESSED`;
   const cells = DATA.eco_cells[iso3] || [];
   const tracks = ["Individual", "Infrastructure", "Bridge"];
   document.getElementById("countryTracks").innerHTML = tracks.map(tr => {{
@@ -439,7 +518,7 @@ function renderCountry(iso3) {{
         </div>
         <div class="cell-meta">${{esc(c.r)}}</div>
       </div>`).join("");
-    return `<div class="track-card t-${{tr}}"><h3><span>${{tr}} Track</span><span style="font-size:0.8rem;color:var(--muted);">${{obs}}/${{tc.length}} observed</span></h3>${{rows}}</div>`;
+    return `<div class="track-card t-${{tr}}"><h2><span>${{tr}} Track</span><span style="font-size:0.82rem;color:var(--muted);">${{obs}}/${{tc.length}} observed</span></h2>${{rows}}</div>`;
   }}).join("");
 }}
 
@@ -450,6 +529,7 @@ function renderIndicators() {{
     (tf === "ALL" || i.track === tf) &&
     (!q || i.dept.toLowerCase().includes(q) || i.dept_name.toLowerCase().includes(q) || i.id.toLowerCase().includes(q))
   );
+  document.getElementById("indStatus").textContent = `Showing ${{rows.length}} of ${{DATA.indicators.length}} global indicators.`;
   document.getElementById("indBody").innerHTML = rows.map(i => {{
     const elig = i.tot - (i.oos || 0);
     const pct = elig ? (i.obs / elig * 100) : 0;
@@ -458,10 +538,10 @@ function renderIndicators() {{
       <td><code>${{esc(i.dept)}}</code></td>
       <td>${{esc(i.track)}}</td>
       <td><code>${{esc(i.release)}}</code></td>
-      <td><code>${{esc(i.id)}}</code><div style="font-size:0.75rem;color:var(--muted);">${{esc(i.dept_name)}}</div></td>
+      <td><code>${{esc(i.id)}}</code><div style="font-size:0.78rem;color:var(--muted);">${{esc(i.dept_name)}}</div></td>
       <td>${{esc(i.custodian)}}</td>
       <td>${{i.obs}} / ${{elig}}${{oosNote}}</td>
-      <td><span class="bar-bg"><span class="bar-fg" style="width:${{pct.toFixed(1)}}%"></span></span>${{pct.toFixed(1)}}%</td>
+      <td><span class="bar-bg" aria-hidden="true"><span class="bar-fg" style="width:${{pct.toFixed(1)}}%"></span></span>${{pct.toFixed(1)}}%</td>
     </tr>`;
   }}).join("");
 }}
@@ -473,9 +553,10 @@ function renderEconomyTable() {{
     (rf === "ALL" || e.region === rf) &&
     (!q || e.iso3.toLowerCase().includes(q) || e.name.toLowerCase().includes(q) || e.region.toLowerCase().includes(q))
   );
+  document.getElementById("ecoTableStatus").textContent = `Showing ${{rows.length}} of ${{DATA.economies.length}} UN M49 economies. Activate any economy button to inspect its three tracks.`;
   document.getElementById("ecoTableBody").innerHTML = rows.map(e => `<tr>
-    <td><span class="clickable" onclick="inspectEconomy('${{e.iso3}}')">${{e.iso3}}</span></td>
-    <td><span class="clickable" onclick="inspectEconomy('${{e.iso3}}')">${{esc(e.name)}}</span></td>
+    <td><button type="button" class="link-btn" onclick="inspectEconomy('${{e.iso3}}')" aria-label="Inspect ${{esc(e.name)}} (${{e.iso3}})">${{e.iso3}}</button></td>
+    <td><button type="button" class="link-btn" onclick="inspectEconomy('${{e.iso3}}')">${{esc(e.name)}}</button></td>
     <td>${{esc(e.region)}}</td>
     <td>${{esc(e.income)}}</td>
     <td>${{e.ind_o}} / ${{e.ind_m}}</td>
@@ -506,6 +587,7 @@ function renderDepts100() {{
     (lv === "ALL" || (lv === "LIVE" ? d.live : !d.live)) &&
     (!q || d.id.toLowerCase().includes(q) || d.name.toLowerCase().includes(q) || d.gate.toLowerCase().includes(q))
   );
+  document.getElementById("d100Status").textContent = `Showing ${{rows.length}} of ${{DATA.dept_matrix.length}} program departments.`;
   document.getElementById("d100Body").innerHTML = rows.map(d => `<tr>
     <td><code>${{esc(d.id)}}</code></td>
     <td>${{esc(d.track)}}</td>
@@ -513,20 +595,40 @@ function renderDepts100() {{
     <td><span class="badge b-${{esc(d.tier)}}">${{esc(d.tier.replace(/_/g," "))}}</span></td>
     <td>${{d.live ? '<span class="badge b-OBSERVED_COMPARABLE">LIVE</span>' : '<span class="badge b-NOT_COMPARABLE">OPEN</span>'}}</td>
     <td>${{d.v}} / ${{d.e}} / ${{d.nv}}</td>
-    <td style="font-size:0.8rem;color:var(--muted);">${{esc(d.gate)}}</td>
+    <td style="font-size:0.82rem;color:var(--muted);">${{esc(d.gate)}}</td>
   </tr>`).join("");
+}}
+
+function applyInitialHash() {{
+  const h = (window.location.hash || "").replace(/^#/, "");
+  if (h.startsWith("country=")) {{
+    const iso = h.slice(8).toUpperCase();
+    if (DATA.economies.some(e => e.iso3 === iso)) {{
+      document.getElementById("ecoSelect").value = iso;
+      renderCountry(iso, false);
+      showTab("country", false);
+      return;
+    }}
+  }} else if (h.startsWith("tab=")) {{
+    const tid = h.slice(4);
+    if (TAB_IDS.includes(tid)) {{
+      showTab(tid, false);
+      return;
+    }}
+  }}
+  document.getElementById("ecoSelect").value = "USA";
+  renderCountry("USA", false);
 }}
 
 initKPIs();
 const regs = [...new Set(DATA.economies.map(e => e.region))].sort();
 document.getElementById("regFilter").innerHTML = '<option value="ALL">All Regions</option>' + regs.map(r => `<option value="${{esc(r)}}">${{esc(r)}}</option>`).join("");
 filterEcoSelect();
-document.getElementById("ecoSelect").value = "USA";
-renderCountry("USA");
 renderIndicators();
 renderEconomyTable();
 renderGlobal();
 renderDepts100();
+applyInitialHash();
 </script>
 </body>
 </html>

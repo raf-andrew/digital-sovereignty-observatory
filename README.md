@@ -1,4 +1,4 @@
-# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.2`)
+# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.3`)
 
 **Status:** `DRAFT_PROTOTYPE_NOT_BASELINE` · **Global Baseline:** `NOT_ESTABLISHED` · **Global Guarantee:** `false` · **Thresholds:** `NOT_PROPOSED`  
 **Live 5-Tab Explorer:** https://raf-andrew.github.io/digital-sovereignty-observatory/ · **30-Day Public RFC Consultation Thread:** https://github.com/raf-andrew/digital-sovereignty-observatory/issues/1
@@ -42,7 +42,7 @@ digital-sovereignty-observatory/
 │   ├── global-m49-unified-v0.6-coverage-by-economy-2026-12-13.csv
 │   └── exports-and-explorer-manifest-v0.6.0-2026-12-13.json
 ├── explorer/
-│   └── index.html                                           # Self-contained 5-tab offline interactive HTML explorer
+│   └── index.html                                           # Self-contained WCAG 2.2 AA 5-tab offline HTML explorer
 ├── paper/
 │   └── global-missingness-map-of-digital-sovereignty-working-paper-v0.6.0-2026-12-13.md
 ├── governance/                                              # External assurance & right-of-reply SOPs (v0.7.0)
@@ -67,7 +67,8 @@ digital-sovereignty-observatory/
 │   ├── test_v05_complete_tier1.py                           # v0.5.0 tests (5)
 │   ├── test_v06_tier2_structural.py                         # v0.6.0 Tier 2, 5-tab explorer & docs tests (5)
 │   ├── test_stage0_oss_dpga_hygiene.py                      # Stage 0 OSS/DPGA governance & public-hygiene tests (4)
-│   └── test_v07_governance_bundle.py                        # v0.7.0 Pages CI, D099, ROR, RFC, & D044 kit tests (5)
+│   ├── test_v07_governance_bundle.py                        # v0.7.0 Pages CI, D099, ROR, RFC, & D044 kit tests (5)
+│   └── test_explorer_wcag_accessibility.py                  # v0.7.3 WCAG 2.2 AA explorer accessibility tests (5)
 ├── LICENSE                                                  # Apache License 2.0 (code, schemas, explorer, tests)
 ├── LICENSE-DATA-DOCS                                        # CC-BY-4.0 (docs, RFCs, working paper, derived data)
 ├── CONTRIBUTING.md                                          # RFC critique, right-of-reply & PR guardrails
@@ -85,7 +86,7 @@ digital-sovereignty-observatory/
 ## Quickstart (Standard Library Python 3.10+, Zero External Dependencies)
 
 ```bash
-# 1. Verify formal schema conformance, missingness rules, 5-tab explorer/CSVs, docs, OSS/DPGA hygiene, governance bundle, and all SHA-256 hashes (37 tests)
+# 1. Verify formal schema conformance, missingness rules, WCAG 2.2 AA 5-tab explorer/CSVs, docs, OSS/DPGA hygiene, governance bundle, and all SHA-256 hashes (42 tests)
 python -m unittest discover -s tests -v
 
 # 2. Re-run ingestion pipelines or rebuild unified CSVs & 5-tab offline HTML explorer (add --use-cache for offline)
