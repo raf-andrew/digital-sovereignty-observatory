@@ -1,4 +1,4 @@
-# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.4`)
+# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.5`)
 
 **Status:** `DRAFT_PROTOTYPE_NOT_BASELINE` · **Global Baseline:** `NOT_ESTABLISHED` · **Global Guarantee:** `false` · **Thresholds:** `NOT_PROPOSED`  
 **Live 5-Tab Explorer:** https://raf-andrew.github.io/digital-sovereignty-observatory/ · **30-Day Public RFC Consultation Thread:** https://github.com/raf-andrew/digital-sovereignty-observatory/issues/1
@@ -21,7 +21,9 @@ An open, reproducible reference standard and automated open-telemetry observator
 ```text
 digital-sovereignty-observatory/
 ├── schema/
-│   └── coverage-cell.schema.json                            # Formal JSON Schema (Draft 2020-12)
+│   ├── coverage-cell.schema.json                            # Formal JSON Schema (Draft 2020-12) for coverage cells
+│   ├── rfc-disposition-entry.schema.json                    # Formal JSON Schema (Draft 2020-12) for RFC & Right-of-Reply logs
+│   └── d044-pilot-dossier.schema.json                       # Formal JSON Schema (Draft 2020-12) for D044 ethics/DPO/D099 dossiers
 ├── src/
 │   ├── ingest_observatory_v02.py                            # 10-country vertical slice pipeline (v0.2.0)
 │   ├── ingest_observatory_v03_global.py                     # 217-economy global UN M49 pipeline (v0.3.0)
@@ -29,7 +31,8 @@ digital-sovereignty-observatory/
 │   ├── ingest_observatory_v05_complete_tier1.py             # 217-economy complete 26/26 Tier 1 pipeline (v0.5.0)
 │   ├── ingest_observatory_v06_tier2_structural.py           # 217-economy Tier 2 structural pipeline (v0.6.0)
 │   ├── build_explorer_and_exports.py                        # Deterministic WCAG 2.2 AA explorer & unified CSV generator
-│   └── verify_reproducibility.py                            # Single-command D099 blind-replication & bit-exact rebuild CLI
+│   ├── verify_reproducibility.py                            # Single-command D099 blind-replication & bit-exact rebuild CLI
+│   └── rfc_disposition_tool.py                              # Public RFC & Custodian Right-of-Reply validator & Markdown renderer
 ├── data/
 │   ├── 100-department-open-data-observability-matrix-v1.0.0-2026-12-13.jsonl
 │   ├── vertical-slice-v0.2-coverage-cells-2026-12-13.jsonl  # 213 cells (10 M49 countries)
@@ -46,8 +49,9 @@ digital-sovereignty-observatory/
 │   └── index.html                                           # Self-contained WCAG 2.2 AA 5-tab offline HTML explorer
 ├── paper/
 │   └── global-missingness-map-of-digital-sovereignty-working-paper-v0.6.0-2026-12-13.md
-├── governance/                                              # External assurance & right-of-reply SOPs (v0.7.0)
+├── governance/                                              # External assurance & right-of-reply SOPs (v0.7.0–v0.7.5)
 │   ├── d099-independent-assurance-charter-v0.1.0.md
+│   ├── d099-panel-recruitment-and-coi-form-v0.1.0.md        # Public Call for D099 Panelists & COI disclosure template
 │   └── right-of-reply-and-dispute-sop-v0.1.0.md
 ├── scorecards/
 │   ├── vertical-slice-v0.2-scorecards-and-missingness-map-2026-12-13.md
@@ -70,7 +74,8 @@ digital-sovereignty-observatory/
 │   ├── test_stage0_oss_dpga_hygiene.py                      # Stage 0 OSS/DPGA governance & public-hygiene tests (4)
 │   ├── test_v07_governance_bundle.py                        # v0.7.0 Pages CI, D099, ROR, RFC, & D044 kit tests (5)
 │   ├── test_explorer_wcag_accessibility.py                  # v0.7.3 WCAG 2.2 AA explorer accessibility tests (5)
-│   └── test_reproducibility_and_citation.py                 # v0.7.4 D099 blind-replication, LF determinism & CITATION tests (4)
+│   ├── test_reproducibility_and_citation.py                 # v0.7.4 D099 blind-replication, LF determinism & CITATION tests (4)
+│   └── test_v075_governance_schemas_and_rfc_cli.py          # v0.7.5 RFC/D044 JSON Schemas, RFC CLI & D099 COI tests (5)
 ├── CITATION.cff                                             # Citation File Format 1.2.0 (native GitHub BibTeX/APA citation)
 ├── LICENSE                                                  # Apache License 2.0 (code, schemas, explorer, tests)
 ├── LICENSE-DATA-DOCS                                        # CC-BY-4.0 (docs, RFCs, working paper, derived data)
@@ -89,11 +94,14 @@ digital-sovereignty-observatory/
 ## Quickstart (Standard Library Python 3.10+, Zero External Dependencies)
 
 ```bash
-# 1. Run full contract, WCAG 2.2 AA, OSS/DPGA hygiene, governance & reproducibility test suite (46 tests)
+# 1. Run full contract, WCAG 2.2 AA, OSS/DPGA hygiene, governance, schema & reproducibility test suite (51 tests)
 python -m unittest discover -s tests -v
 
-# 2. Run single-command D099 blind-replication & cross-OS bit-identical rebuild audit (6 manifests, 129+ SHA-256 files, 9,582 cells)
+# 2. Run single-command D099 blind-replication & cross-OS bit-identical rebuild audit (6 manifests, 127 SHA-256 files, 9,582 cells)
 python src/verify_reproducibility.py
+
+# 3. Validate the Public RFC & Custodian Right-of-Reply disposition ledger
+python src/rfc_disposition_tool.py --validate rfc/rfc-disposition-log-template-v0.7.0.jsonl
 
 # 3. Re-run ingestion pipelines or rebuild unified CSVs & 5-tab offline HTML explorer (add --use-cache for offline)
 python src/ingest_observatory_v02.py

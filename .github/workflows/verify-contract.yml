@@ -18,3 +18,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run D099 independent blind-replication & bit-identical rebuild audit
         run: python src/verify_reproducibility.py
+      - name: Validate RFC disposition & right-of-reply ledger template
+        run: python src/rfc_disposition_tool.py --validate rfc/rfc-disposition-log-template-v0.7.0.jsonl

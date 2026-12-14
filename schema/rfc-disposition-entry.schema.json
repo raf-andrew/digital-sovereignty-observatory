@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/raf-andrew/digital-sovereignty-observatory/blob/main/schema/rfc-disposition-entry.schema.json",
+  "title": "Public RFC Disposition & Custodian Right-of-Reply Entry",
+  "description": "Formal JSON Schema (Draft 2020-12) governing machine-readable entries in the Public RFC Disposition Log and Custodian Right-of-Reply Ledger (DS-RFC-VS9-v0.2.0 and governance/right-of-reply-and-dispute-sop-v0.1.0.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "comment_id",
+    "received_utc",
+    "github_issue_url",
+    "reviewer_label",
+    "coi_sector",
+    "target_department_or_schema",
+    "issue_category",
+    "summary",
+    "ruling",
+    "rationale",
+    "target_release"
+  ],
+  "properties": {
+    "comment_id": {
+      "type": "string",
+      "pattern": "^(RFC|ROR)-[0-9]{4}-[0-9]{3,}$",
+      "description": "Unique sequential consultation or Right-of-Reply identifier (e.g., RFC-2026-001 or ROR-2026-001)."
+    },
+    "received_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "ISO-8601 UTC timestamp when the external comment or custodian submission was received."
+    },
+    "github_issue_url": {
+      "type": "string",
+      "pattern": "^https://github\\.com/raf-andrew/digital-sovereignty-observatory/(issues|pull)/[0-9]+(#issuecomment-[0-9]+)?$",
+      "description": "Canonical public GitHub Issue, Pull Request, or comment URL."
+    },
+    "reviewer_label": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Public handle, organization, or custodian name (no private personal contact PII)."
+    },
+    "coi_sector": {
+      "type": "string",
+      "enum": [
+        "CIVIL_SOCIETY",
+        "ACADEMIC_RESEARCH",
+        "DISABLED_PERSONS_ORG",
+        "CUSTODIAN_OR_NSO",
+        "TECHNICAL_STANDARDS",
+        "INDUSTRY_VENDOR",
+        "INDEPENDENT_EXPERT",
+        "UNDECLARED_FLAGGED"
+      ],
+      "description": "Mandatory Conflict-of-Interest sector classification per CONTRIBUTING.md."
+    },
+    "target_department_or_schema": {
+      "type": "string",
+      "pattern": "^(D(00[1-9]|0[1-9][0-9]|100)|SCHEMA|GOVERNANCE|EXPLORER|CROSS_CUTTING)$",
+      "description": "Department identifier (D001-D100) or cross-cutting program component."
+    },
+    "issue_category": {
+      "type": "string",
+      "enum": [
+        "METHODOLOGY",
+        "MISSINGNESS_OR_DENOMINATOR",
+        "CUSTODIAN_RIGHT_OF_REPLY",
+        "ACCESSIBILITY_D044",
+        "REPRODUCIBILITY_OR_DATA_BUG",
+        "GOVERNANCE_OR_COI",
+        "SCOPE_OR_THRESHOLD"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Neutral summary of the external critique or factual dispute."
+    },
+    "ruling": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "ACCEPT",
+        "REVISE",
+        "DEFER",
+        "CONFLICTING_SOURCES"
+      ],
+      "description": "Disposition ruling; unresolved factual disputes with verifiable counter-evidence MUST use CONFLICTING_SOURCES rather than silently overwriting snapshots."
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 15,
+      "description": "Evidence-backed public explanation of the disposition decision."
+    },
+    "target_release": {
+      "type": "string",
+      "pattern": "^(v[0-9]+\\.[0-9]+\\.[0-9]+(-[a-z0-9.-]+)?|DEFERRED_TO_STAGE_[234]|PENDING_TRIAGE)$"
+    },
+    "snapshot_immutability_preserved": {
+      "type": "boolean",
+      "const": true,
+      "description": "Confirms that archived raw API snapshots were never silently edited; corrections emit versioned errata or CONFLICTING_SOURCES."
+    }
+  }
+}

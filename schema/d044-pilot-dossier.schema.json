@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/raf-andrew/digital-sovereignty-observatory/blob/main/schema/d044-pilot-dossier.schema.json",
+  "title": "D044 Participatory Accessibility Field Pilot Assurance Dossier",
+  "description": "Formal JSON Schema (Draft 2020-12) governing Stage 3 D044 bounded participatory accessibility pilot dossiers. Enforces IRB/ethics sign-off, Disabled Persons Organization (DPO) co-leadership, fair compensation, zero PII storage, n < 10 privacy suppression, non-digital fallback verification, and independent D099 blind assurance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dossier_id",
+    "department_id",
+    "track",
+    "jurisdiction_m49",
+    "jurisdiction_iso3",
+    "pilot_status",
+    "ethics_irb_approval_id",
+    "dpo_co_lead_organization",
+    "tester_compensation_confirmed",
+    "synthetic_test_personas_only",
+    "pii_stored",
+    "small_cell_privacy_threshold",
+    "services_tested",
+    "modalities_tested",
+    "non_digital_fallback_verified",
+    "custodian_right_of_reply_window_days",
+    "d099_blind_verifier_count",
+    "threshold_status",
+    "global_guarantee_flag"
+  ],
+  "properties": {
+    "dossier_id": {
+      "type": "string",
+      "pattern": "^D044-PILOT-[A-Z]{3}-[0-9]{4}-[0-9]{2}$"
+    },
+    "department_id": {
+      "type": "string",
+      "const": "D044"
+    },
+    "track": {
+      "type": "string",
+      "const": "Bridge"
+    },
+    "jurisdiction_m49": {
+      "type": "string",
+      "pattern": "^[0-9]{3}$"
+    },
+    "jurisdiction_iso3": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "pilot_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT_REQUIRES_ETHICS_AND_DPO_APPROVAL",
+        "ETHICS_AND_DPO_APPROVED_IN_FIELD",
+        "IN_CUSTODIAN_RIGHT_OF_REPLY",
+        "IN_D099_BLIND_ASSURANCE",
+        "PILOT_ASSURED"
+      ]
+    },
+    "ethics_irb_approval_id": {
+      "type": ["string", "null"],
+      "description": "Independent IRB or institutional ethics clearance reference; MUST be non-null before field recruitment."
+    },
+    "dpo_co_lead_organization": {
+      "type": ["string", "null"],
+      "description": "Partner Disabled Persons Organization (DPO) holding co-governance and veto authority under signed MoU."
+    },
+    "tester_compensation_confirmed": {
+      "type": "boolean",
+      "description": "Confirms fair living-wage honoraria for all participating disabled testers."
+    },
+    "synthetic_test_personas_only": {
+      "type": "boolean",
+      "const": true,
+      "description": "Requires synthetic government portal test data so participants never expose real personal benefits/health records."
+    },
+    "pii_stored": {
+      "type": "boolean",
+      "const": false,
+      "description": "Hard zero-PII enforcement: disability status or participant identity MUST NEVER be stored in Observatory datasets."
+    },
+    "small_cell_privacy_threshold": {
+      "type": "integer",
+      "minimum": 10,
+      "description": "Minimum subgroup sample size; any cell with n < 10 MUST emit SUPPRESSED_FOR_PRIVACY with value: null."
+    },
+    "services_tested": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "public_health_or_social_benefits",
+          "digital_identity_or_tax_filing",
+          "official_public_emergency_alerts"
+        ]
+      }
+    },
+    "modalities_tested": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "visual_screen_reader",
+          "auditory_caption_sign",
+          "motor_keyboard_switch",
+          "cognitive_plain_language",
+          "non_digital_offline_fallback"
+        ]
+      }
+    },
+    "non_digital_fallback_verified": {
+      "type": "boolean",
+      "description": "Whether phone/in-person/paper non-digital parity without punitive delay was directly tested."
+    },
+    "custodian_right_of_reply_window_days": {
+      "type": "integer",
+      "minimum": 30,
+      "description": "Minimum 30-day public-agency right-of-reply window per governance/right-of-reply-and-dispute-sop-v0.1.0.md."
+    },
+    "d099_blind_verifier_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of independent COI-cleared D099 panel verifiers who completed blind replication."
+    },
+    "threshold_status": {
+      "type": "string",
+      "enum": [
+        "NOT_PROPOSED",
+        "PROPOSED_FOR_CONSULTATION",
+        "APPROVED"
+      ]
+    },
+    "global_guarantee_flag": {
+      "type": "boolean",
+      "const": false,
+      "description": "A bounded jurisdiction pilot NEVER authorizes a global digital-sovereignty guarantee."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "pilot_status": { "const": "PILOT_ASSURED" } }
+      },
+      "then": {
+        "properties": {
+          "ethics_irb_approval_id": { "type": "string", "minLength": 4 },
+          "dpo_co_lead_organization": { "type": "string", "minLength": 3 },
+          "tester_compensation_confirmed": { "const": true },
+          "non_digital_fallback_verified": { "const": true },
+          "d099_blind_verifier_count": { "minimum": 3 },
+          "services_tested": { "minItems": 3 },
+          "modalities_tested": { "minItems": 5 }
+        }
+      }
+    }
+  ]
+}
