@@ -2,9 +2,9 @@ name: Verify Coverage-Frame Contract & Snapshot Integrity
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, v0.8.0-staging ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, v0.8.0-staging ]
 
 jobs:
   verify:
@@ -24,3 +24,5 @@ jobs:
         run: python src/d044_dossier_validator.py --validate rfc/d044-pilot-dossier-template-v0.1.0.json
       - name: Check Stage 4 Wave 2A opt-in adapter offline readiness
         run: python src/wave2a_adapters.py --check-config
+      - name: Verify exact 100/100 department architecture partition (v0.8.0-staging)
+        run: python src/stage4_completeness_auditor.py

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/raf-andrew/digital-sovereignty-observatory/blob/v0.8.0-staging/schema/wave2c-double-coding-record.schema.json",
+  "title": "Stage 4 Wave 2C Blind Dual-Coder Legal & AI Governance Record",
+  "description": "Formal JSON Schema (Draft 2020-12) for independent blind dual-coding records across D036, D071, D079, D081, D083, D085, and D088 prior to Krippendorff's alpha >= 0.80 verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_id",
+    "department_id",
+    "track",
+    "geography_m49",
+    "geography_iso3",
+    "coding_scale",
+    "coder_a_id",
+    "coder_b_id",
+    "coder_a_code",
+    "coder_b_code",
+    "adjudicated_code",
+    "adjudicator_id",
+    "adjudication_rationale",
+    "statute_url",
+    "statute_article_ref",
+    "coded_date_utc",
+    "threshold_status",
+    "record_status"
+  ],
+  "properties": {
+    "unit_id": {
+      "type": "string",
+      "pattern": "^W2C-(D036|D071|D079|D081|D083|D085|D088)-[A-Z]{3}-[0-9]{4}$"
+    },
+    "department_id": {
+      "type": "string",
+      "enum": ["D036", "D071", "D079", "D081", "D083", "D085", "D088"]
+    },
+    "track": {
+      "type": "string",
+      "const": "Bridge"
+    },
+    "geography_m49": {
+      "type": "string",
+      "pattern": "^[0-9]{3}$"
+    },
+    "geography_iso3": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "coding_scale": {
+      "type": "string",
+      "enum": ["ordinal", "nominal"]
+    },
+    "coder_a_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "coder_b_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "coder_a_code": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "coder_b_code": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "adjudicated_code": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "adjudicator_id": {
+      "type": ["string", "null"]
+    },
+    "adjudication_rationale": {
+      "type": "string",
+      "minLength": 10
+    },
+    "statute_url": {
+      "type": ["string", "null"]
+    },
+    "statute_article_ref": {
+      "type": ["string", "null"]
+    },
+    "coded_date_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "threshold_status": {
+      "type": "string",
+      "enum": ["NOT_PROPOSED", "PROPOSED_FOR_CONSULTATION", "APPROVED"]
+    },
+    "record_status": {
+      "type": "string",
+      "enum": ["DRAFT_PROTOTYPE_NOT_BASELINE", "PILOT_ASSURED", "RELEASED"]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/raf-andrew/digital-sovereignty-observatory/blob/v0.8.0-staging/schema/wave2b-lab-test-record.schema.json",
+  "title": "Stage 4 Wave 2B Partner Device & Switching Lab Test Record",
+  "description": "Formal JSON Schema (Draft 2020-12) for reproducible university and consumer-rights partner lab measurements across D051, D068, D072, D073, and D078.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "department_id",
+    "track",
+    "lab_id",
+    "coi_vendor_funding_none_24m",
+    "retail_anonymous_purchase_confirmed",
+    "synthetic_account_only",
+    "pii_stored",
+    "region_iso3",
+    "device_or_service_sku",
+    "os_or_client_version",
+    "test_date_utc",
+    "metric_name",
+    "value",
+    "unit",
+    "status",
+    "status_reason",
+    "evidence_bundle_sha256",
+    "replicated_by_second_lab",
+    "threshold_status",
+    "record_status"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^W2B-(D051|D068|D072|D073|D078)-[A-Z]{3}-[0-9]{4}-[0-9]{3,}$"
+    },
+    "department_id": {
+      "type": "string",
+      "enum": ["D051", "D068", "D072", "D073", "D078"]
+    },
+    "track": {
+      "type": "string",
+      "enum": ["Bridge", "Infrastructure"]
+    },
+    "lab_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "coi_vendor_funding_none_24m": {
+      "type": "boolean",
+      "const": true
+    },
+    "retail_anonymous_purchase_confirmed": {
+      "type": "boolean",
+      "const": true
+    },
+    "synthetic_account_only": {
+      "type": "boolean",
+      "const": true
+    },
+    "pii_stored": {
+      "type": "boolean",
+      "const": false
+    },
+    "region_iso3": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "device_or_service_sku": {
+      "type": "string",
+      "minLength": 2
+    },
+    "os_or_client_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_date_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "metric_name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "value": {
+      "type": ["number", "null"]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OBSERVED_COMPARABLE",
+        "OBSERVED_LIMITED",
+        "NOT_COLLECTED",
+        "NOT_COMPARABLE",
+        "CONFLICTING_SOURCES"
+      ]
+    },
+    "status_reason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "evidence_bundle_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "replicated_by_second_lab": {
+      "type": "boolean"
+    },
+    "threshold_status": {
+      "type": "string",
+      "enum": ["NOT_PROPOSED", "PROPOSED_FOR_CONSULTATION", "APPROVED"]
+    },
+    "record_status": {
+      "type": "string",
+      "enum": ["DRAFT_PROTOTYPE_NOT_BASELINE", "PILOT_ASSURED", "RELEASED"]
+    }
+  }
+}

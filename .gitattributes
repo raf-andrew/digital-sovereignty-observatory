@@ -4,3 +4,7 @@ explorer/index.html text eol=lf
 exports/global-m49-unified-v0.6-all-cells-2026-12-13.csv text eol=lf
 exports/global-m49-unified-v0.6-coverage-by-economy-2026-12-13.csv text eol=lf
 exports/exports-and-explorer-manifest-v0.6.0-2026-12-13.json text eol=lf
+data/raw_api_snapshots_v08_staging/** binary
+data/staging-v0.8-wave2a-cells-2026-12-14.jsonl text eol=lf
+data/staging-v0.8-manifest-2026-12-14.json text eol=lf
+scorecards/staging-v0.8-wave2a-summary-2026-12-14.md text eol=lf

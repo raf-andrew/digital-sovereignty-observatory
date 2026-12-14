@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/raf-andrew/digital-sovereignty-observatory/blob/v0.8.0-staging/schema/tier3-coalition-submission.schema.json",
+  "title": "Stage 4 Tier 3 Partner Coalition Assurance Submission",
+  "description": "Formal JSON Schema (Draft 2020-12) governing all 5 sequential Tier 3 Partner Coalitions covering the 42 partner-gated departments. Enforces zero PII, n>=10 privacy suppression, FPIC community veto for Coalition 3, zero exploit disclosure for Coalition 4, and >=3 blind D099 verifiers for PILOT_ASSURED promotion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "submission_id",
+    "coalition_id",
+    "department_id",
+    "jurisdiction_m49",
+    "jurisdiction_iso3",
+    "partner_organization_lead",
+    "submission_status",
+    "ethics_or_fpic_clearance_id",
+    "pii_stored",
+    "small_cell_privacy_threshold",
+    "fpic_and_community_veto_confirmed",
+    "zero_live_exploit_details_exposed",
+    "custodian_right_of_reply_window_days",
+    "d099_blind_verifier_count",
+    "threshold_status",
+    "global_guarantee_flag"
+  ],
+  "properties": {
+    "submission_id": {
+      "type": "string",
+      "pattern": "^T3-C[1-5]-D[0-9]{3}-[A-Z]{3}-[0-9]{4}-[0-9]{2}$"
+    },
+    "coalition_id": {
+      "type": "string",
+      "enum": [
+        "C1_DISABILITY_LANGUAGE_EMERGENCY",
+        "C2_PRIVACY_SURVEILLANCE_REMEDY",
+        "C3_CHILD_SURVIVOR_INDIGENOUS_HUMANITARIAN",
+        "C4_CRITICAL_INFRA_CLOUD_EXIT",
+        "C5_ALGORITHMIC_LABOR_CONSUMER_GOVERNANCE"
+      ]
+    },
+    "department_id": {
+      "type": "string",
+      "enum": [
+        "D002", "D003", "D005", "D006", "D007", "D008", "D009", "D010",
+        "D015", "D016", "D017", "D019", "D021", "D023", "D025", "D026",
+        "D027", "D028", "D029", "D038", "D039", "D040", "D041", "D043",
+        "D045", "D046", "D048", "D049", "D057", "D058", "D060", "D062",
+        "D076", "D077", "D080", "D082", "D084", "D089", "D096", "D097",
+        "D099", "D100"
+      ]
+    },
+    "jurisdiction_m49": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "jurisdiction_iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "partner_organization_lead": { "type": ["string", "null"] },
+    "submission_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT_AWAITING_COALITION_PARTNER",
+        "ETHICS_AND_MOU_APPROVED",
+        "IN_CUSTODIAN_RIGHT_OF_REPLY",
+        "IN_D099_BLIND_ASSURANCE",
+        "PILOT_ASSURED"
+      ]
+    },
+    "ethics_or_fpic_clearance_id": { "type": ["string", "null"] },
+    "pii_stored": { "type": "boolean", "const": false },
+    "small_cell_privacy_threshold": { "type": "integer", "minimum": 10 },
+    "fpic_and_community_veto_confirmed": { "type": "boolean" },
+    "zero_live_exploit_details_exposed": { "type": "boolean", "const": true },
+    "custodian_right_of_reply_window_days": { "type": "integer", "minimum": 30 },
+    "d099_blind_verifier_count": { "type": "integer", "minimum": 0 },
+    "threshold_status": {
+      "type": "string",
+      "enum": ["NOT_PROPOSED", "PROPOSED_FOR_CONSULTATION", "APPROVED"]
+    },
+    "global_guarantee_flag": { "type": "boolean", "const": false }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "coalition_id": { "const": "C3_CHILD_SURVIVOR_INDIGENOUS_HUMANITARIAN" } }
+      },
+      "then": {
+        "properties": { "fpic_and_community_veto_confirmed": { "const": true } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "submission_status": { "const": "PILOT_ASSURED" } }
+      },
+      "then": {
+        "properties": {
+          "partner_organization_lead": { "type": "string", "minLength": 3 },
+          "ethics_or_fpic_clearance_id": { "type": "string", "minLength": 4 },
+          "d099_blind_verifier_count": { "minimum": 3 }
+        }
+      }
+    }
+  ]
+}

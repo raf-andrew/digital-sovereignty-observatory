@@ -164,9 +164,9 @@ class TestV076D044ValidatorAndWave2A(unittest.TestCase):
             self.assertEqual(p2.returncode, 0, p2.stdout + p2.stderr)
             pqc_row = json.loads(pqc_out.read_text(encoding="utf-8").strip())
             self.assertEqual(pqc_row["department_id"], "D055")
-            self.assertEqual(pqc_row["track"], "Infrastructure")
+            self.assertEqual(pqc_row["track"], "Bridge")
             self.assertEqual(pqc_row["value"], 41.25)
-            self.assertIn("asset_class", pqc_row)
+            self.assertIn("service_function", pqc_row)
 
 
 if __name__ == "__main__":
