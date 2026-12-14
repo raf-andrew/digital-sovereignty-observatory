@@ -1,7 +1,7 @@
-# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.1`)
+# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.2`)
 
 **Status:** `DRAFT_PROTOTYPE_NOT_BASELINE` · **Global Baseline:** `NOT_ESTABLISHED` · **Global Guarantee:** `false` · **Thresholds:** `NOT_PROPOSED`  
-**Live Offline-Identical Explorer:** https://raf-andrew.github.io/digital-sovereignty-observatory/ · **Public Repository:** https://github.com/raf-andrew/digital-sovereignty-observatory
+**Live 5-Tab Explorer:** https://raf-andrew.github.io/digital-sovereignty-observatory/ · **30-Day Public RFC Consultation Thread:** https://github.com/raf-andrew/digital-sovereignty-observatory/issues/1
 
 An open, reproducible reference standard and automated open-telemetry observatory measuring **Individual**, **Infrastructure**, and **Bridge** digital sovereignty dimensions **without** averaging away human-rights failures or hiding missing data behind opaque composite scores.
 
@@ -111,13 +111,33 @@ python src/build_explorer_and_exports.py
 - **Debian Reproducible Builds (`tests.reproducible-builds.org`)**: Continuous independent bit-identical rebuild percentage (`96.0%`) (`D065`).
 - **National Open-Data Portal APIs**: Live catalog queries (`govdata.de`, `andmed.eesti.ee`, `datos.gob.cl`) (`D047`, `v0.2.0`).
 
+## Field-Level Data Dictionary (`schema/coverage-cell.schema.json` & `exports/*.csv`)
+
+Every coverage cell in `data/*.jsonl` and `exports/global-m49-unified-v0.6-all-cells-2026-12-13.csv` conforms to JSON Schema Draft 2020-12:
+
+| Field | Type / Enum | Description & Interpretation Rule |
+|---|---|---|
+| `cell_id` | `string` (`^CELL-D[0-9]{3}-...`) | Globally unique deterministic identifier joining department, indicator, and economy/asset. |
+| `department_id` / `department` | `D001`–`D100` / `string` | Program department identifier from `data/100-department-open-data-observability-matrix-v1.0.0-2026-12-13.jsonl`. |
+| `track` | `Individual` \| `Infrastructure` \| `Bridge` | Strict non-compensatory sovereignty track; tracks are never averaged into a composite score. |
+| `indicator_id` / `indicator_version` | `IND-D###-...` / `string` | Canonical indicator key and pipeline release tag (`0.2.0`–`0.6.0`). |
+| `ohchr_tier` | `STRUCTURAL` \| `PROCESS` \| `OUTCOME` | OHCHR human-rights indicator tier distinguishing statutes/infrastructure, governance processes, and lived outcomes. |
+| `geography_m49` / `geography_iso3` / `geography_name` | `^[0-9]{3}$` / `^[A-Z]{3}$` / `string` | UN M49 numeric code (`001` for transnational/global), ISO 3166-1 alpha-3 (`GLB` for global), and custodian economy label. |
+| `observation_period` / `source_date` | `string \| null` | Year or date range of the underlying observation and UTC fetch date (`YYYY-MM-DD`). |
+| `value` / `unit` / `numerator` / `denominator` | `number \| null` / `string \| null` | Numeric measurement and explicit unit when observed; **MUST be `null`** for all non-observed statuses (never imputed to `0`). |
+| `status` | `OBSERVED_COMPARABLE`, `OBSERVED_LIMITED`, `NOT_COLLECTED`, `FRAME_NOT_DEFINED`, `SUPPRESSED_FOR_PRIVACY`, `NOT_COMPARABLE`, `CONFLICTING_SOURCES`, `APPROVED_OUT_OF_SCOPE` | First-class observability and quality classification; `APPROVED_OUT_OF_SCOPE` separates structurally non-applicable cells (e.g., `77` High-income non-ODA economies on `D093`) from missingness. |
+| `status_reason` / `estimation_method` | `string` / `string \| null` | Mandatory plain-language scope caveat, missingness rationale, and exact derivation formula. |
+| `source_custodian` / `source_url` / `raw_snapshot_sha256` | `string \| null` / 64-hex `string \| array \| null` | Upstream data custodian, public endpoint URL, and SHA-256 checksum(s) linking verbatim to archived verification payloads. |
+| `threshold_status` / `record_status` | `NOT_PROPOSED` \| `PROPOSED_FOR_CONSULTATION` \| `APPROVED` / `DRAFT_PROTOTYPE_NOT_BASELINE` \| `PILOT_ASSURED` \| `RELEASED` | Enforces zero unilateral pass/fail thresholds and zero self-certification prior to external `D099` assurance. |
+| Track-specific accountability fields | `asset_class`, `operator`, `control_jurisdiction`, `dependency`, `service_function`, `materiality_rationale`, `affected_population_link` | Required on `Infrastructure` and `Bridge` cells per `schema/coverage-cell.schema.json` `allOf` constraints. |
+
 ## Minimum Viable Governance Scope (`v1` External Consultation Cut)
 
 - All **2,000 formal draft work orders** and **400 open phase gates** across the broader 100-department program remain parked in `Draft / not dispatched` (`Zero` platform decisions `ZD-001`–`ZD-005` remain `RECORDED_DEFER`).
-- External `v1` consultation is intentionally scoped to the **`v0.6.x` Open Observatory** (`42` live departments, `9,582` cells across `217` UN M49 economies), **Open Method RFC (`DS-RFC-VS9-v0.2.0`)**, one bounded ethics-reviewed **`D044` Accessibility Field Pilot**, and chartering an independent **`D099` External Assurance Panel** (zero self-certification).
+- External `v1` consultation is intentionally scoped to the **`v0.7.x` Open Observatory** (`42` live departments, `9,582` cells across `217` UN M49 economies), **Open Method RFC (`DS-RFC-VS9-v0.2.0`)**, one bounded ethics-reviewed **`D044` Accessibility Field Pilot**, and chartering an independent **`D099` External Assurance Panel** (zero self-certification).
 
-## License
+## License & Open-Standard Boundary
 
-- Code, schemas, explorer, and tests (`src/`, `schema/`, `explorer/`, `tests/`): **Apache License 2.0** (`LICENSE`)
-- Documentation, RFCs, governance charters, working paper, and derived metadata (`rfc/`, `governance/`, `paper/`, `scorecards/`, `data/*.jsonl`, `exports/*.csv`): **CC-BY-4.0** (`LICENSE-DATA-DOCS`)
-- Upstream raw snapshots in `data/raw_api_snapshots*/` retain their respective custodian licenses (World Bank CC-BY-4.0, OONI CC0, OpenSSF Apache-2.0, etc.).
+- **Core Open-Source Software & Open Standard (`src/`, `schema/`, `explorer/`, `tests/`, `.github/`):** **Apache License 2.0** (`LICENSE`).
+- **Original Documentation, RFCs, Governance Charters, Working Paper & Derived Metadata (`rfc/`, `governance/`, `paper/`, `scorecards/`, `data/*.jsonl`, `exports/*.csv`):** **CC-BY-4.0** (`LICENSE-DATA-DOCS`).
+- **Third-Party Verification Cache (`data/raw_api_snapshots*/`):** Archived solely for deterministic SHA-256 auditability (`--use-cache`); these upstream payloads remain under their respective third-party custodian open terms (World Bank CC-BY-4.0, OONI CC0, OpenSSF Apache-2.0, CISA Public Domain, etc.) and are separate from the Apache-2.0 software & open standard core.
