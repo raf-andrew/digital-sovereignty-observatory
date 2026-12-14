@@ -1,10 +1,6 @@
-# Preserve exact bytes on hashed snapshots, JSONL data, manifests, and scorecards across OSes
-data/** binary
-exports/** binary
-explorer/** binary
-scorecards/** -text
-*.json -text
-*.jsonl -text
-*.py text eol=lf
-*.md text eol=lf
-*.yml text eol=lf
+# Enforce cross-OS LF line endings on deterministically rebuilt artifacts so
+# Windows, macOS, and Linux (ubuntu-latest CI) produce bit-identical SHA-256 hashes.
+explorer/index.html text eol=lf
+exports/global-m49-unified-v0.6-all-cells-2026-12-13.csv text eol=lf
+exports/global-m49-unified-v0.6-coverage-by-economy-2026-12-13.csv text eol=lf
+exports/exports-and-explorer-manifest-v0.6.0-2026-12-13.json text eol=lf

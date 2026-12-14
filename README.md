@@ -1,4 +1,4 @@
-# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.3`)
+# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.4`)
 
 **Status:** `DRAFT_PROTOTYPE_NOT_BASELINE` · **Global Baseline:** `NOT_ESTABLISHED` · **Global Guarantee:** `false` · **Thresholds:** `NOT_PROPOSED`  
 **Live 5-Tab Explorer:** https://raf-andrew.github.io/digital-sovereignty-observatory/ · **30-Day Public RFC Consultation Thread:** https://github.com/raf-andrew/digital-sovereignty-observatory/issues/1
@@ -28,7 +28,8 @@ digital-sovereignty-observatory/
 │   ├── ingest_observatory_v04_expanded.py                   # 217-economy expanded Tier 1 pipeline (v0.4.0)
 │   ├── ingest_observatory_v05_complete_tier1.py             # 217-economy complete 26/26 Tier 1 pipeline (v0.5.0)
 │   ├── ingest_observatory_v06_tier2_structural.py           # 217-economy Tier 2 structural pipeline (v0.6.0)
-│   └── build_explorer_and_exports.py                        # 5-tab offline HTML explorer & unified CSV generator
+│   ├── build_explorer_and_exports.py                        # Deterministic WCAG 2.2 AA explorer & unified CSV generator
+│   └── verify_reproducibility.py                            # Single-command D099 blind-replication & bit-exact rebuild CLI
 ├── data/
 │   ├── 100-department-open-data-observability-matrix-v1.0.0-2026-12-13.jsonl
 │   ├── vertical-slice-v0.2-coverage-cells-2026-12-13.jsonl  # 213 cells (10 M49 countries)
@@ -68,7 +69,9 @@ digital-sovereignty-observatory/
 │   ├── test_v06_tier2_structural.py                         # v0.6.0 Tier 2, 5-tab explorer & docs tests (5)
 │   ├── test_stage0_oss_dpga_hygiene.py                      # Stage 0 OSS/DPGA governance & public-hygiene tests (4)
 │   ├── test_v07_governance_bundle.py                        # v0.7.0 Pages CI, D099, ROR, RFC, & D044 kit tests (5)
-│   └── test_explorer_wcag_accessibility.py                  # v0.7.3 WCAG 2.2 AA explorer accessibility tests (5)
+│   ├── test_explorer_wcag_accessibility.py                  # v0.7.3 WCAG 2.2 AA explorer accessibility tests (5)
+│   └── test_reproducibility_and_citation.py                 # v0.7.4 D099 blind-replication, LF determinism & CITATION tests (4)
+├── CITATION.cff                                             # Citation File Format 1.2.0 (native GitHub BibTeX/APA citation)
 ├── LICENSE                                                  # Apache License 2.0 (code, schemas, explorer, tests)
 ├── LICENSE-DATA-DOCS                                        # CC-BY-4.0 (docs, RFCs, working paper, derived data)
 ├── CONTRIBUTING.md                                          # RFC critique, right-of-reply & PR guardrails
@@ -86,10 +89,13 @@ digital-sovereignty-observatory/
 ## Quickstart (Standard Library Python 3.10+, Zero External Dependencies)
 
 ```bash
-# 1. Verify formal schema conformance, missingness rules, WCAG 2.2 AA 5-tab explorer/CSVs, docs, OSS/DPGA hygiene, governance bundle, and all SHA-256 hashes (42 tests)
+# 1. Run full contract, WCAG 2.2 AA, OSS/DPGA hygiene, governance & reproducibility test suite (46 tests)
 python -m unittest discover -s tests -v
 
-# 2. Re-run ingestion pipelines or rebuild unified CSVs & 5-tab offline HTML explorer (add --use-cache for offline)
+# 2. Run single-command D099 blind-replication & cross-OS bit-identical rebuild audit (6 manifests, 129+ SHA-256 files, 9,582 cells)
+python src/verify_reproducibility.py
+
+# 3. Re-run ingestion pipelines or rebuild unified CSVs & 5-tab offline HTML explorer (add --use-cache for offline)
 python src/ingest_observatory_v02.py
 python src/ingest_observatory_v03_global.py
 python src/ingest_observatory_v04_expanded.py --use-cache

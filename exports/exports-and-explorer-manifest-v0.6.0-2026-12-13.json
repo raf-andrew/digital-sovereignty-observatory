@@ -12,18 +12,18 @@
   "files": {
     "unified_all_cells_csv": {
       "file": "exports/global-m49-unified-v0.6-all-cells-2026-12-13.csv",
-      "sha256": "d1b3af3e4808fd762c8916571afc19648e83b83b98f0ce8d899f650a6af48aab",
-      "bytes": 4793550
+      "sha256": "e72eaf14302cfa73b1d698bf382db2a97a737f14823aecdc5763e01fe8a97e05",
+      "bytes": 4783967
     },
     "economy_coverage_summary_csv": {
       "file": "exports/global-m49-unified-v0.6-coverage-by-economy-2026-12-13.csv",
-      "sha256": "c6ce7ba7c14529092fa526db175b84f6d12d2485d64fd9a4dc715d91288179ca",
-      "bytes": 29833
+      "sha256": "0f8b1c597f198449a7efde931c6e6d4db2e2d0255150df0b08e892b6fa1138bc",
+      "bytes": 29615
     },
     "offline_html_explorer": {
       "file": "explorer/index.html",
-      "sha256": "bc47a5c92b478526a1c46e76cb251edd83c4a9aa3ac76acf2b47138e64ba874e",
-      "bytes": 4534322
+      "sha256": "097cfa82b0a2aac579441f8c114992f4aa5751fdd5b3f614cba88632d3f1145e",
+      "bytes": 4533913
     }
   }
 }

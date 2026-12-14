@@ -16,3 +16,5 @@ jobs:
           python-version: "3.12"
       - name: Run coverage-frame contract and SHA-256 snapshot verification suite
         run: python -m unittest discover -s tests -v
+      - name: Run D099 independent blind-replication & bit-identical rebuild audit
+        run: python src/verify_reproducibility.py

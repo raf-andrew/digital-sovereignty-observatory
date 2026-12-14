@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Global Digital Sovereignty Observatory & Coverage-Frame Standard"
+message: "If you use this open standard, reproducible telemetry dataset, or empirical missingness working paper, please cite it using the metadata below. Note: status remains DRAFT_PROTOTYPE_NOT_BASELINE; global baseline is NOT_ESTABLISHED and thresholds remain NOT_PROPOSED."
+type: software
+version: "0.7.4"
+date-released: "2026-12-13"
+authors:
+  - family-names: "Wolf"
+    given-names: "Andrew"
+    affiliation: "Global Digital Sovereignty Benchmark Program"
+repository-code: "https://github.com/raf-andrew/digital-sovereignty-observatory"
+url: "https://raf-andrew.github.io/digital-sovereignty-observatory/"
+license: "Apache-2.0"
+keywords:
+  - "digital-sovereignty"
+  - "open-data"
+  - "digital-public-goods"
+  - "human-rights"
+  - "internet-measurement"
+  - "reproducible-builds"
+  - "accessibility"
+  - "missingness"
+preferred-citation:
+  type: report
+  title: "The Global Missingness Map of Digital Sovereignty: Empirical Evidence Across 217 Economies and 100 Domains (Working Paper DS-WP-v0.6.0)"
+  authors:
+    - family-names: "Wolf"
+      given-names: "Andrew"
+  year: 2026
+  url: "https://github.com/raf-andrew/digital-sovereignty-observatory/blob/main/paper/global-missingness-map-of-digital-sovereignty-working-paper-v0.6.0-2026-12-13.md"
+  notes: "DRAFT_WORKING_PAPER_FOR_EXTERNAL_REVIEW; Non-compensatory sovereignty frame; Global baseline NOT_ESTABLISHED."

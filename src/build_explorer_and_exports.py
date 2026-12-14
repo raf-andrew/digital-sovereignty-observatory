@@ -11,16 +11,22 @@ Strictly enforces program guardrails:
 - Zero external CDN dependencies (100% offline single-file HTML).
 """
 
+import argparse
 import csv
 import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+parser = argparse.ArgumentParser(description="Build deterministic unified v0.6.0 CSV exports and WCAG 2.2 AA 5-tab offline HTML explorer.")
+parser.add_argument("--out-dir", type=Path, default=None, help="Optional output root directory (defaults to repository root) for isolated reproducibility verification.")
+args = parser.parse_args()
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
+OUT_ROOT = args.out_dir.resolve() if args.out_dir else REPO_ROOT
 DATA_DIR = REPO_ROOT / "data"
-EXPORTS_DIR = REPO_ROOT / "exports"
-EXPLORER_DIR = REPO_ROOT / "explorer"
+EXPORTS_DIR = OUT_ROOT / "exports"
+EXPLORER_DIR = OUT_ROOT / "explorer"
 EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
 EXPLORER_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -97,7 +103,7 @@ CSV_COLS = [
     "source_custodian", "raw_snapshot_sha256", "threshold_status", "record_status",
 ]
 with all_csv_path.open("w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(CSV_COLS)
     for c in all_cells:
         sh = c["raw_snapshot_sha256"]
@@ -128,7 +134,7 @@ for c in all_cells:
 
 eco_csv_path = EXPORTS_DIR / "global-m49-unified-v0.6-coverage-by-economy-2026-12-13.csv"
 with eco_csv_path.open("w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow([
         "geography_iso3", "geography_name", "region", "income_group",
         "individual_observed", "individual_missing",
@@ -635,7 +641,7 @@ applyInitialHash();
 """
 
 html_path = EXPLORER_DIR / "index.html"
-html_path.write_text(html, encoding="utf-8")
+html_path.write_text(html, encoding="utf-8", newline="\n")
 
 exp_manifest = {
     "version": "0.6.0",
@@ -667,7 +673,7 @@ exp_manifest = {
     },
 }
 exp_man_path = EXPORTS_DIR / "exports-and-explorer-manifest-v0.6.0-2026-12-13.json"
-exp_man_path.write_text(json.dumps(exp_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+exp_man_path.write_text(json.dumps(exp_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 print(f"Built v0.6.0 unified CSVs & 5-tab offline HTML explorer: {len(all_cells)} cells, {len(economies_list)} economies, {len(live_depts)} live depts, 100-dept matrix={len(dept_matrix)}")
 print(f"  Status totals (unified v0.6 view): {dict(status_totals)}")
