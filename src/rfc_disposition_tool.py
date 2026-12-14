@@ -39,6 +39,8 @@ REQUIRED_FIELDS = [
     "target_release",
 ]
 
+ALLOWED_FIELDS = set(REQUIRED_FIELDS) | {"snapshot_immutability_preserved"}
+
 COI_SECTORS = {
     "CIVIL_SOCIETY",
     "ACADEMIC_RESEARCH",
@@ -102,6 +104,9 @@ def validate_disposition_log(log_path: Path) -> dict:
             continue
 
         # Validate external consultation / Right-of-Reply entry
+        extra_keys = sorted(set(obj.keys()) - ALLOWED_FIELDS)
+        if extra_keys:
+            errors.append(f"Line {idx}: unknown additionalProperties not allowed: {extra_keys}")
         for req in REQUIRED_FIELDS:
             if req not in obj or obj[req] in (None, ""):
                 errors.append(f"Line {idx}: missing required field '{req}'")

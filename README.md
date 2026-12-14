@@ -1,4 +1,4 @@
-# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.5`)
+# Global Digital Sovereignty Observatory & Frame Standard (`v0.7.6`)
 
 **Status:** `DRAFT_PROTOTYPE_NOT_BASELINE` · **Global Baseline:** `NOT_ESTABLISHED` · **Global Guarantee:** `false` · **Thresholds:** `NOT_PROPOSED`  
 **Live 5-Tab Explorer:** https://raf-andrew.github.io/digital-sovereignty-observatory/ · **30-Day Public RFC Consultation Thread:** https://github.com/raf-andrew/digital-sovereignty-observatory/issues/1
@@ -32,7 +32,9 @@ digital-sovereignty-observatory/
 │   ├── ingest_observatory_v06_tier2_structural.py           # 217-economy Tier 2 structural pipeline (v0.6.0)
 │   ├── build_explorer_and_exports.py                        # Deterministic WCAG 2.2 AA explorer & unified CSV generator
 │   ├── verify_reproducibility.py                            # Single-command D099 blind-replication & bit-exact rebuild CLI
-│   └── rfc_disposition_tool.py                              # Public RFC & Custodian Right-of-Reply validator & Markdown renderer
+│   ├── rfc_disposition_tool.py                              # Public RFC & Custodian Right-of-Reply validator & Markdown renderer
+│   ├── d044_dossier_validator.py                            # Stage 3 D044 ethics/DPO/D099 dossier & n<10 privacy CLI
+│   └── wave2a_adapters.py                                   # Stage 4 Wave 2A opt-in adapters (D055/D004/D022/D090, offline-safe)
 ├── data/
 │   ├── 100-department-open-data-observability-matrix-v1.0.0-2026-12-13.jsonl
 │   ├── vertical-slice-v0.2-coverage-cells-2026-12-13.jsonl  # 213 cells (10 M49 countries)
@@ -64,7 +66,8 @@ digital-sovereignty-observatory/
 │   ├── external-consultation-30day-outreach-pack-2026-12-13.md
 │   ├── rfc-disposition-log-template-v0.7.0.{jsonl,md}
 │   ├── d044-participatory-accessibility-pilot-protocol-v0.1.0-2026-12-13.md
-│   └── d044-field-pilot-ethics-consent-and-test-kit-v0.1.0.md
+│   ├── d044-field-pilot-ethics-consent-and-test-kit-v0.1.0.md
+│   └── d044-pilot-dossier-template-v0.1.0.json              # Blank-draft Stage 3 D044 dossier template (CI-validated)
 ├── tests/
 │   ├── test_contract_and_pipeline.py                        # v0.2.0 tests (7)
 │   ├── test_v03_global.py                                   # v0.3.0 tests (6)
@@ -75,7 +78,8 @@ digital-sovereignty-observatory/
 │   ├── test_v07_governance_bundle.py                        # v0.7.0 Pages CI, D099, ROR, RFC, & D044 kit tests (5)
 │   ├── test_explorer_wcag_accessibility.py                  # v0.7.3 WCAG 2.2 AA explorer accessibility tests (5)
 │   ├── test_reproducibility_and_citation.py                 # v0.7.4 D099 blind-replication, LF determinism & CITATION tests (4)
-│   └── test_v075_governance_schemas_and_rfc_cli.py          # v0.7.5 RFC/D044 JSON Schemas, RFC CLI & D099 COI tests (5)
+│   ├── test_v075_governance_schemas_and_rfc_cli.py          # v0.7.5 RFC/D044 JSON Schemas, RFC CLI & D099 COI tests (5)
+│   └── test_v076_d044_validator_and_wave2a.py               # v0.7.6 D044 privacy CLI, Wave 2A adapters & polish tests (6)
 ├── CITATION.cff                                             # Citation File Format 1.2.0 (native GitHub BibTeX/APA citation)
 ├── LICENSE                                                  # Apache License 2.0 (code, schemas, explorer, tests)
 ├── LICENSE-DATA-DOCS                                        # CC-BY-4.0 (docs, RFCs, working paper, derived data)
@@ -94,14 +98,16 @@ digital-sovereignty-observatory/
 ## Quickstart (Standard Library Python 3.10+, Zero External Dependencies)
 
 ```bash
-# 1. Run full contract, WCAG 2.2 AA, OSS/DPGA hygiene, governance, schema & reproducibility test suite (51 tests)
+# 1. Run full contract, WCAG 2.2 AA, OSS/DPGA hygiene, governance, schema, privacy & reproducibility test suite (57 tests)
 python -m unittest discover -s tests -v
 
 # 2. Run single-command D099 blind-replication & cross-OS bit-identical rebuild audit (6 manifests, 127 SHA-256 files, 9,582 cells)
 python src/verify_reproducibility.py
 
-# 3. Validate the Public RFC & Custodian Right-of-Reply disposition ledger
+# 3. Validate the Public RFC ledger, Stage 3 D044 dossier template, and Stage 4 Wave 2A offline adapter config
 python src/rfc_disposition_tool.py --validate rfc/rfc-disposition-log-template-v0.7.0.jsonl
+python src/d044_dossier_validator.py --validate rfc/d044-pilot-dossier-template-v0.1.0.json
+python src/wave2a_adapters.py --check-config
 
 # 3. Re-run ingestion pipelines or rebuild unified CSVs & 5-tab offline HTML explorer (add --use-cache for offline)
 python src/ingest_observatory_v02.py

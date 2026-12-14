@@ -20,3 +20,7 @@ jobs:
         run: python src/verify_reproducibility.py
       - name: Validate RFC disposition & right-of-reply ledger template
         run: python src/rfc_disposition_tool.py --validate rfc/rfc-disposition-log-template-v0.7.0.jsonl
+      - name: Validate D044 pilot dossier template & privacy rules
+        run: python src/d044_dossier_validator.py --validate rfc/d044-pilot-dossier-template-v0.1.0.json
+      - name: Check Stage 4 Wave 2A opt-in adapter offline readiness
+        run: python src/wave2a_adapters.py --check-config

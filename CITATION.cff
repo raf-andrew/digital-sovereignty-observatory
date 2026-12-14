@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Global Digital Sovereignty Observatory & Coverage-Frame Standard"
 message: "If you use this open standard, reproducible telemetry dataset, or empirical missingness working paper, please cite it using the metadata below. Note: status remains DRAFT_PROTOTYPE_NOT_BASELINE; global baseline is NOT_ESTABLISHED and thresholds remain NOT_PROPOSED."
 type: software
-version: "0.7.5"
+version: "0.7.6"
 date-released: "2026-12-13"
 authors:
   - family-names: "Wolf"
@@ -22,7 +22,7 @@ keywords:
   - "missingness"
 preferred-citation:
   type: report
-  title: "The Global Missingness Map of Digital Sovereignty: Empirical Evidence Across 217 Economies and 100 Domains (Working Paper DS-WP-v0.6.0)"
+  title: "The Global Missingness Map of Digital Sovereignty: Empirical Evidence Across 217 Economies and 100 Departments (Working Paper DS-WP-v0.6.0)"
   authors:
     - family-names: "Wolf"
       given-names: "Andrew"

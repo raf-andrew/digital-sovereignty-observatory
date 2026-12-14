@@ -1,0 +1,31 @@
+{
+  "dossier_id": "D044-PILOT-XXX-2026-01",
+  "department_id": "D044",
+  "track": "Bridge",
+  "jurisdiction_m49": "000",
+  "jurisdiction_iso3": "XXX",
+  "pilot_status": "DRAFT_REQUIRES_ETHICS_AND_DPO_APPROVAL",
+  "ethics_irb_approval_id": null,
+  "dpo_co_lead_organization": null,
+  "tester_compensation_confirmed": false,
+  "synthetic_test_personas_only": true,
+  "pii_stored": false,
+  "small_cell_privacy_threshold": 10,
+  "services_tested": [
+    "public_health_or_social_benefits",
+    "digital_identity_or_tax_filing",
+    "official_public_emergency_alerts"
+  ],
+  "modalities_tested": [
+    "visual_screen_reader",
+    "auditory_caption_sign",
+    "motor_keyboard_switch",
+    "cognitive_plain_language",
+    "non_digital_offline_fallback"
+  ],
+  "non_digital_fallback_verified": false,
+  "custodian_right_of_reply_window_days": 30,
+  "d099_blind_verifier_count": 0,
+  "threshold_status": "NOT_PROPOSED",
+  "global_guarantee_flag": false
+}
